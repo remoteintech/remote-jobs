@@ -4,7 +4,7 @@ Repository context for AI agents (and humans) working on the codebase. For end-u
 
 ## Project Overview
 
-Remote In Tech is a community-maintained directory of remote-friendly tech companies. The site is built with [Eleventy](https://www.11ty.dev/) (v3) and deployed on Netlify.
+Remote In Tech is a community-maintained directory of remote-friendly tech companies. The site is built with [Eleventy](https://www.11ty.dev/) (v3) and hosted on [Spacefast](https://spacefast.com).
 
 **Live site:** https://remoteintech.company
 
@@ -72,7 +72,8 @@ To add a company, see [`CONTRIBUTING.md`](CONTRIBUTING.md).
 - `src/_data/companyHelpers.js` — Tech labels, region labels, featured companies
 - `src/_data/companyTags.js` — Generates browse page tags with counts
 - `src/_data/meta.js` — Site metadata (title, description, analytics)
-- `src/common/_redirects.njk` — Netlify redirects (auto-generates company redirects)
+- `src/common/_redirects.njk` — Generates `dist/_redirects`, which Spacefast reads as routing rules (auto-generates company redirects)
+- `sf.jsonc` — Spacefast build settings and response headers
 
 ## Coding Conventions
 
@@ -182,10 +183,12 @@ The site uses semantic versioning in `package.json`. The version displays in the
 
 ## Deployment
 
-- **Platform:** Netlify (auto-deploys from main branch)
-- **Build command:** `npm run build`
-- **Publish directory:** `dist`
+- **Platform:** Spacefast, connected to `remoteintech/remote-jobs` on GitHub. Pushes to `main` build and go live, and branches in this repo get preview builds (fork PRs don't).
+- **Build settings:** `sf.jsonc`: install `npm ci`, build `npm run build`, publish directory `dist`
 - **Node version:** 22 (specified in package.json engines)
+- **Site URL:** `src/_data/meta.js` uses `URL` if set; otherwise production builds use `https://remoteintech.company`
+- **Bluesky handle:** verified by `/.well-known/atproto-did`, generated from `src/common/atproto-did.njk`
+- **DNS:** the `remoteintech.company` zone is on Netlify DNS (nameservers set at Namecheap). The root domain has A records pointing at Spacefast, and `www` is a CNAME to the root domain (it redirects there). Keep the `_github-challenge-remoteintech` TXT record, which verifies the domain for the GitHub org.
 
 ## Maintenance scripts
 
