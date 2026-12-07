@@ -73,7 +73,8 @@ To add a company, see [`CONTRIBUTING.md`](CONTRIBUTING.md).
 - `src/_data/companyTags.js` — Generates browse page tags with counts
 - `src/_data/meta.js` — Site metadata (title, description, analytics)
 - `src/common/_redirects.njk` — Generates `dist/_redirects`, which Spacefast reads as routing rules (auto-generates company redirects)
-- `sf.jsonc` — Spacefast build settings and response headers
+- `sf.jsonc` — Spacefast build settings (header rules here are not applied; use `_headers`)
+- `src/common/_headers.njk` — Generates `dist/_headers` (response headers, read by Spacefast)
 
 ## Coding Conventions
 
@@ -183,7 +184,11 @@ The site uses semantic versioning in `package.json`. The version displays in the
 
 ## Deployment
 
-- **Platform:** Spacefast, connected to `remoteintech/remote-jobs` on GitHub. Pushes to `main` build and go live, and branches in this repo get preview builds (fork PRs don't).
+- **Platform:** Spacefast, connected to `remoteintech/remote-jobs` on GitHub.
+- **Branches:** PRs merge into `main`, which does **not** deploy. The live site is built from the `production` branch, and only a push to `production` goes live. Every other branch in this repo, including `main`, gets a Spacefast preview build (fork PRs don't).
+- **Releasing:** merge the release PR (version bump and changelog) into `main`, then promote it with `git push upstream main:production`. The changelog entry therefore covers everything merged since the last promotion.
+- **`production` protection:** only the repo owner can push. Pushes must fast-forward (no force pushes), and the commit must have a passing `build` check. No PR is needed.
+- **Rollback:** roll back to an earlier version in Spacefast, or push the previous release commit to `production`.
 - **Build settings:** `sf.jsonc`: install `npm ci`, build `npm run build`, publish directory `dist`
 - **Node version:** 22 (specified in package.json engines)
 - **Site URL:** `src/_data/meta.js` uses `URL` if set; otherwise production builds use `https://remoteintech.company`

@@ -7,13 +7,5 @@
     "installCommand": "npm ci",
     "buildCommand": "npm run build",
     "outputDirectory": "dist"
-  },
-  "headers": [
-    {
-      // Bluesky handle verification (src/common/atproto-did.njk). The file has no
-      // extension, so without this it is served as application/octet-stream.
-      "source": "/.well-known/atproto-did",
-      "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }]
-    }
-  ]
+  }
 }
