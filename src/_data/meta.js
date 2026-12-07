@@ -86,7 +86,7 @@ export const greenweb = {
       domain: domain
     }
   ],
-  services: [{domain: 'netlify.com', serviceType: 'cdn'}]
+  services: [{domain: 'spacefast.com', serviceType: 'cdn'}]
 };
 export const viewRepo = {
   // this is for the view/edit on github link. The value in the package.json will be pulled in.
