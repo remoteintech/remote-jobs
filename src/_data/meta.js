@@ -1,4 +1,8 @@
-export const url = process.env.URL || 'http://localhost:8080';
+// Netlify injected URL at build time; other hosts (Spacefast) don't, so production
+// builds fall back to the real domain rather than localhost.
+export const url =
+  process.env.URL ||
+  (process.env.ELEVENTY_ENV === 'production' ? 'https://remoteintech.company' : 'http://localhost:8080');
 // Extract domain from `url`
 export const domain = new URL(url).hostname;
 export const siteName = 'Remote In Tech';
