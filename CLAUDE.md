@@ -185,7 +185,8 @@ The site uses semantic versioning in `package.json`. The version displays in the
 ## Deployment
 
 - **Platform:** Spacefast, connected to `remoteintech/remote-jobs` on GitHub.
-- **Branches:** PRs merge into `main`, which does **not** deploy. The live site is built from the `production` branch, and only a push to `production` goes live. Every other branch in this repo, including `main`, gets a Spacefast preview build (fork PRs don't).
+- **Branches:** PRs merge into `main`, which does **not** deploy. The live site is built from the `production` branch, and only a push to `production` goes live. Automatic preview builds are off: merges and Dependabot rebases were using up Spacefast's hourly build limit. CI (GitHub Actions) still builds every PR and every push to `main`.
+- **Preview before releasing (optional):** `sf git build --space remoteintech --ref main --target preview --wait` builds `main` on Spacefast without publishing it.
 - **Releasing:** merge the release PR (version bump and changelog) into `main`, then promote it with `git push upstream main:production`. The changelog entry therefore covers everything merged since the last promotion.
 - **`production` protection:** only the repo owner can push. Pushes must fast-forward (no force pushes), and the commit must have a passing `build` check. No PR is needed.
 - **Rollback:** roll back to an earlier version in Spacefast, or push the previous release commit to `production`.
