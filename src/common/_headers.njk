@@ -1,0 +1,13 @@
+---
+permalink: /_headers
+eleventyExcludeFromCollections: true
+excludeFromSitemap: true
+eleventyAllowMissingExtension: true
+---
+# Response headers, read by Spacefast from the publish root (like _redirects).
+# Header rules in the repo-root sf.jsonc are not applied to the served site.
+
+# Bluesky handle verification (src/common/atproto-did.njk). No file extension,
+# so without this it would be served as application/octet-stream.
+/.well-known/atproto-did
+  Content-Type: text/plain; charset=utf-8

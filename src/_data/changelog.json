@@ -1,5 +1,36 @@
 [
   {
+    "version": "4.18.1",
+    "date": "2026-12-07",
+    "summary": "The site has moved from Netlify to Spacefast, and updates now go live in versioned releases",
+    "changes": [
+      {
+        "type": "changed",
+        "description": "Remote In Tech is now hosted on <a href=\"https://spacefast.com\">Spacefast</a> instead of Netlify. Every page, the redirects for old company URLs and retired tags, <a href=\"/search/\">search</a>, the feeds and the sitemap work as before, at the same addresses"
+      },
+      {
+        "type": "changed",
+        "description": "Changes now go live in releases rather than as each pull request is merged, so each changelog entry matches what's on the site"
+      },
+      {
+        "type": "fixed",
+        "description": "Canonical links, the <a href=\"/sitemap.xml\">sitemap</a> and the <a href=\"/feed.xml\">feeds</a> always use <code>https://remoteintech.company</code>. They had depended on a setting that only Netlify provided"
+      },
+      {
+        "type": "fixed",
+        "description": "Our Bluesky handle stays verified after the move. The site now serves the verification file itself, as <code>text/plain</code>, instead of relying on a Netlify extension"
+      },
+      {
+        "type": "changed",
+        "description": "<a href=\"/carbon.txt\">carbon.txt</a> now lists Spacefast as the site's upstream provider"
+      },
+      {
+        "type": "changed",
+        "description": "Dependency updates: cssnano-preset-default, liquidjs, minimatch, postcss-load-config, postcss-reduce-initial, stylehacks, terser, ws and cross-spawn. The unused Netlify build plugin has been removed"
+      }
+    ]
+  },
+  {
     "version": "4.18.0",
     "date": "2026-11-14",
     "summary": "The blog's RSS and JSON feeds work again, and the tags page lists every post",

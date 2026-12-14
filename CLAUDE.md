@@ -4,7 +4,7 @@ Repository context for AI agents (and humans) working on the codebase. For end-u
 
 ## Project Overview
 
-Remote In Tech is a community-maintained directory of remote-friendly tech companies. The site is built with [Eleventy](https://www.11ty.dev/) (v3) and deployed on Netlify.
+Remote In Tech is a community-maintained directory of remote-friendly tech companies. The site is built with [Eleventy](https://www.11ty.dev/) (v3) and hosted on [Spacefast](https://spacefast.com).
 
 **Live site:** https://remoteintech.company
 
@@ -72,7 +72,9 @@ To add a company, see [`CONTRIBUTING.md`](CONTRIBUTING.md).
 - `src/_data/companyHelpers.js` — Tech labels, region labels, featured companies
 - `src/_data/companyTags.js` — Generates browse page tags with counts
 - `src/_data/meta.js` — Site metadata (title, description, analytics)
-- `src/common/_redirects.njk` — Netlify redirects (auto-generates company redirects)
+- `src/common/_redirects.njk` — Generates `dist/_redirects`, which Spacefast reads as routing rules (auto-generates company redirects)
+- `sf.jsonc` — Spacefast build settings (header rules here are not applied; use `_headers`)
+- `src/common/_headers.njk` — Generates `dist/_headers` (response headers, read by Spacefast)
 
 ## Coding Conventions
 
@@ -182,10 +184,17 @@ The site uses semantic versioning in `package.json`. The version displays in the
 
 ## Deployment
 
-- **Platform:** Netlify (auto-deploys from main branch)
-- **Build command:** `npm run build`
-- **Publish directory:** `dist`
+- **Platform:** Spacefast, connected to `remoteintech/remote-jobs` on GitHub.
+- **Branches:** PRs merge into `main`, which does **not** deploy. The live site is built from the `production` branch, and only a push to `production` goes live. Automatic preview builds are off: merges and Dependabot rebases were using up Spacefast's hourly build limit. CI (GitHub Actions) still builds every PR and every push to `main`.
+- **Preview before releasing (optional):** `sf git build --space remoteintech --ref main --target preview --wait` builds `main` on Spacefast without publishing it.
+- **Releasing:** merge the release PR (version bump and changelog) into `main`, then promote it with `git push upstream main:production`. The changelog entry therefore covers everything merged since the last promotion.
+- **`production` protection:** only the repo owner can push. Pushes must fast-forward (no force pushes), and the commit must have a passing `build` check. No PR is needed.
+- **Rollback:** roll back to an earlier version in Spacefast, or push the previous release commit to `production`.
+- **Build settings:** `sf.jsonc`: install `npm ci`, build `npm run build`, publish directory `dist`
 - **Node version:** 22 (specified in package.json engines)
+- **Site URL:** `src/_data/meta.js` uses `URL` if set; otherwise production builds use `https://remoteintech.company`
+- **Bluesky handle:** verified by `/.well-known/atproto-did`, generated from `src/common/atproto-did.njk`
+- **DNS:** the `remoteintech.company` zone is on Netlify DNS (nameservers set at Namecheap). The root domain has A records pointing at Spacefast, and `www` is a CNAME to the root domain (it redirects there). Keep the `_github-challenge-remoteintech` TXT record, which verifies the domain for the GitHub org.
 
 ## Maintenance scripts
 

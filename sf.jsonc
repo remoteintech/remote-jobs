@@ -1,0 +1,11 @@
+{
+  // Spacefast build settings. Without these, Spacefast's framework detection
+  // may run plain `eleventy` and skip the Pagefind search index.
+  // Redirects come from the generated dist/_redirects (src/common/_redirects.njk).
+  "$schema": "https://spacefast.com/schemas/sf.json",
+  "build": {
+    "installCommand": "npm ci",
+    "buildCommand": "npm run build",
+    "outputDirectory": "dist"
+  }
+}
