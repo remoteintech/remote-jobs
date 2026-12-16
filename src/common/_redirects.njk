@@ -3,28 +3,21 @@ permalink: /_redirects
 eleventyExcludeFromCollections: true
 excludeFromSitemap: true
 ---
-# Removed companies — redirect to the directory index
-/companies/yandex    /companies/    301
-/yandex               /companies/    301
-/companies/cuvette    /companies/    301
-/cuvette    /companies/    301
-/companies/grou-ps    /companies/    301
-/grou-ps    /companies/    301
-/companies/impira    /companies/    301
-/impira    /companies/    301
-/companies/interactive-intelligence    /companies/    301
-/interactive-intelligence    /companies/    301
-/companies/mobile-jazz    /companies/    301
-/mobile-jazz    /companies/    301
-/companies/park-assist    /companies/    301
-/park-assist    /companies/    301
-/companies/pathable    /companies/    301
-/pathable    /companies/    301
-/companies/socket-supply-co    /companies/    301
-/socket-supply-co    /companies/    301
-/companies/telestax-inc    /companies/    301
-/telestax-inc    /companies/    301
+# Stale relative humans.txt links (the <link rel="author"> used to be relative,
+# so crawlers requested /{page}/humans.txt). One placeholder rule per depth.
+/:slug/humans.txt              /humans.txt    301
+/companies/:slug/humans.txt    /humans.txt    301
+/blog/:slug/humans.txt         /humans.txt    301
+/browse/:slug/humans.txt       /humans.txt    301
 
+# Renamed companies (old slug -> current profile), from src/_data/legacyCompanySlugs.json
+{% for old, current in legacyCompanySlugs.renamed %}/companies/{{ old }}    /companies/{{ current }}/    301
+/{{ old }}    /companies/{{ current }}/    301
+{% endfor %}
+# Removed companies — redirect to the directory index, from src/_data/legacyCompanySlugs.json
+{% for old in legacyCompanySlugs.removed %}/companies/{{ old }}    /companies/    301
+/{{ old }}    /companies/    301
+{% endfor %}
 # Retired tech tags — merged into broader tags
 /browse/aws             /browse/cloud/         301
 /browse/azure           /browse/cloud/         301

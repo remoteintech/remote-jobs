@@ -1,0 +1,41 @@
+---
+permalink: /llms.txt
+eleventyExcludeFromCollections: true
+excludeFromSitemap: true
+---
+# {{ meta.siteName }}
+
+> A community-maintained directory of {{ collections.companies.length }} remote-friendly tech companies. Each profile covers how the company works remotely, where it hires, its size, and the technologies it uses.
+
+Remote In Tech has been maintained on GitHub since 2015. Profiles are contributed by the community and reviewed by maintainers. Each one lists the company's website, an optional careers page, its hiring region (worldwide, americas, europe, asia-pacific, americas-europe, other), its remote policy (fully-remote, remote-first, remote-friendly, hybrid), its size (tiny, small, medium, large, enterprise) and its technology tags. It also has prose sections: company blurb, company size, remote status, region, company technologies, office locations, and how to apply.
+
+The directory lists companies, not job openings. To find current roles, follow a company's careers link.
+
+## Main pages
+
+- [All companies]({{ meta.url }}/companies/): every company profile, with filters by region
+- [Browse]({{ meta.url }}/browse/): companies grouped by technology, region, and remote policy
+- [Search]({{ meta.url }}/search/): full-text search across all profiles
+- [About]({{ meta.url }}/about/): the project's history and goals
+- [Contributing]({{ meta.url }}/contributing/): how to add or update a company
+- [Blog]({{ meta.url }}/blog/): articles on remote work
+
+## Browse by region
+
+{% for tag in collections.companyTags %}{% if tag.type == 'region' %}- [{{ tag.label | safe }}]({{ meta.url }}/browse/{{ tag.slug }}/): {{ tag.count }} companies
+{% endif %}{% endfor %}
+## Browse by remote policy
+
+{% for tag in collections.companyTags %}{% if tag.type == 'remote-policy' %}- [{{ tag.label | safe }}]({{ meta.url }}/browse/{{ tag.slug }}/): {{ tag.count }} companies
+{% endif %}{% endfor %}
+## Browse by technology
+
+{% for tag in collections.companyTags %}{% if tag.type == 'technology' %}- [{{ tag.label | safe }}]({{ meta.url }}/browse/{{ tag.slug }}/): {{ tag.count }} companies
+{% endif %}{% endfor %}
+## Source data
+
+- [GitHub repository](https://github.com/remoteintech/remote-jobs): the site's source. Company profiles are Markdown files with YAML frontmatter in `src/companies/`.
+
+## Optional
+
+- [Full company list]({{ meta.url }}/llms-full.txt): every company, with its region, remote policy, size, technologies, and a short description
