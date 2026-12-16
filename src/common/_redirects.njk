@@ -10,14 +10,9 @@ excludeFromSitemap: true
 /blog/:slug/humans.txt         /humans.txt    301
 /browse/:slug/humans.txt       /humans.txt    301
 
-# Renamed companies (old slug -> current profile), from src/_data/legacyCompanySlugs.json
-{% for old, current in legacyCompanySlugs.renamed %}/companies/{{ old }}    /companies/{{ current }}/    301
-/{{ old }}    /companies/{{ current }}/    301
-{% endfor %}
-# Removed companies — redirect to the directory index, from src/_data/legacyCompanySlugs.json
-{% for old in legacyCompanySlugs.removed %}/companies/{{ old }}    /companies/    301
-/{{ old }}    /companies/    301
-{% endfor %}
+# Old company addresses (/slug, renamed and removed companies) are handled
+# by the 404 page, not here: Spacefast caps static redirect rules. See CLAUDE.md.
+
 # Retired tech tags — merged into broader tags
 /browse/aws             /browse/cloud/         301
 /browse/azure           /browse/cloud/         301
@@ -26,9 +21,6 @@ excludeFromSitemap: true
 /browse/flutter         /browse/mobile/        301
 /browse/react-native    /browse/mobile/        301
 
-# Legacy company URL redirects (old format: /{slug} -> new format: /companies/{slug}/)
-{% for company in collections.companies %}/{{ company.data.slug or company.fileSlug }}    /companies/{{ company.data.slug or company.fileSlug }}/    301
-{% endfor %}
 # Page-specific redirects (via redirectFrom frontmatter)
 {%- for page in collections.all -%}
 {%- if page.url and page.data.redirectFrom -%}

@@ -10,7 +10,7 @@
       },
       {
         "type": "fixed",
-        "description": "Old addresses for companies that have been renamed now redirect to their current profile (88 companies), and addresses for removed companies redirect to the <a href=\"/companies/\">company directory</a> (105 companies). Before, many of them showed a “not found” page"
+        "description": "Old company addresses now take you to the right place. Renamed companies go to their current profile, and removed companies show a note that they are no longer listed, with links to browse and search. Before, many of them showed a bare “not found” page"
       },
       {
         "type": "fixed",
