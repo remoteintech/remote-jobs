@@ -1,5 +1,4 @@
 ---
-
 title: "Serbyte Web Design & Development"
 slug: serbyte-web-design-development
 website: https://www.serbyte.net
@@ -7,12 +6,12 @@ region: americas
 remote_policy: hybrid
 company_size: tiny
 technologies:
-- Javascript
-- Cloud
-- Search
-- ML
-- SQL
-
+  - javascript
+  - cloud
+  - search
+  - ml
+  - sql
+addedAt: 2026-07-01
 ---
 
 ## Company blurb
