@@ -6,19 +6,52 @@ eleventyExcludeFromCollections: true
 excludeFromSitemap: true
 ---
 
+{#
+  Old company addresses are handled here, not in _redirects: Spacefast caps
+  static redirect rules, and one per company would exceed it. See CLAUDE.md.
+#}
+<script type="application/json" id="legacy-company-slugs">
+{
+  "current": [{% for company in collections.companies %}"{{ company.data.slug or company.fileSlug }}"{% if not loop.last %},{% endif %}{% endfor %}],
+  "renamed": {{ legacyCompanySlugs.renamed | dump | safe }},
+  "removed": {{ legacyCompanySlugs.removed | dump | safe }}
+}
+</script>
 <script>
-// Track 404 errors with the actual URL path (not /404.html)
-document.addEventListener('DOMContentLoaded', function() {
-  if (typeof fathom !== 'undefined') {
-    fathom.trackEvent('404: ' + window.location.pathname);
+{% include "inline/resolve-legacy-path.js" %}
+(function () {
+  var data = JSON.parse(document.getElementById('legacy-company-slugs').textContent);
+  var result = resolveLegacyPath(window.location.pathname, data);
+
+  // Old /slug and renamed company addresses: go straight to the profile
+  if (result && result.action === 'redirect') {
+    window.location.replace(result.to + window.location.search + window.location.hash);
+    return;
   }
-});
+
+  document.addEventListener('DOMContentLoaded', function () {
+    // Removed companies: explain, rather than show a bare "not found"
+    if (result && result.action === 'removed') {
+      var notice = document.getElementById('removed-company-notice');
+      notice.querySelector('[data-slug]').textContent = result.slug;
+      notice.hidden = false;
+    }
+    // Track 404 errors with the actual URL path (not /404.html)
+    if (typeof fathom !== 'undefined') {
+      fathom.trackEvent('404: ' + window.location.pathname);
+    }
+  });
+})();
 </script>
 
 <div class="wrapper flow region">
   <header class="flow">
     <h1 class="gradient-text">{{ title }}</h1>
     <h2>Sorry, that page doesn't exist!</h2>
+    <p id="removed-company-notice" class="tags-intro" hidden>
+      The company <strong data-slug></strong> is no longer listed in the directory.
+      You can <a href="/companies/">browse all companies</a> or <a href="/search/">search</a> for similar ones.
+    </p>
     <p class="tags-intro">
       Try browsing companies by technology, region, or remote work policy below.
     </p>

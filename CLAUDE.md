@@ -106,14 +106,16 @@ Site search is powered by [Pagefind](https://pagefind.app/):
 
 ## Redirects
 
-Legacy URL redirects are auto-generated in `src/common/_redirects.njk`:
+Spacefast reads `dist/_redirects`, generated from `src/common/_redirects.njk`. **This Space allows at most 994 static redirect rules** (plus a few pattern rules using `*` or `:name`), so per-company redirects don't fit there. Check the count with `grep -cE '^\s*/' dist/_redirects` after a build.
 
-- Old company URLs (`/company-slug`) redirect to new format (`/companies/company-slug/`)
-- Renamed and removed companies are listed in `src/_data/legacyCompanySlugs.json`. Renamed slugs redirect to the current profile, and removed ones redirect to `/companies/`. **When you delete or rename a company file, add its old slug there**, or its old URLs will 404.
+- **Old company addresses are handled by the 404 page** (`src/common/404.njk`), which embeds the company slug lists and uses `src/_includes/inline/resolve-legacy-path.js`:
+  - `/company-slug` (the pre-2025 format) for a current company forwards to `/companies/company-slug/`
+  - A renamed company's old slug forwards to its current profile
+  - A removed company's slug shows a "no longer listed" notice
+- Renamed and removed slugs are listed in `src/_data/legacyCompanySlugs.json`. **When you delete or rename a company file, add its old slug there.**
+- `redirectFrom` frontmatter on a company still creates a real 301 in `_redirects`. Use it sparingly because of the rule limit.
 - Stale `/{page}/humans.txt` requests (from an old relative `<link rel="author">`) redirect to `/humans.txt`
-- Blog subdomain redirects from old WordPress site
-
-Spacefast allows at most 2,000 exact-path redirect rules and 100 pattern rules (`*` or `:name`). Each company uses one or two rules. Check the count with `grep -cE '^\s*/' dist/_redirects` after a build.
+- Retired tech tags redirect to their broader tag
 
 ## Analytics
 
