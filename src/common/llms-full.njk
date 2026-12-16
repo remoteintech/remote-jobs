@@ -1,0 +1,16 @@
+---
+permalink: /llms-full.txt
+eleventyExcludeFromCollections: true
+excludeFromSitemap: true
+---
+# {{ meta.siteName }}: all companies
+
+> Every company in the Remote In Tech directory ({{ collections.companies.length }} in total), in alphabetical order. Each entry links to the full profile and gives its hiring region, remote policy, company size, technology tags, and a short description. See {{ meta.url }}/llms.txt for an overview of the site.
+
+## Companies
+
+{% for company in collections.companies -%}
+{%- set d = company.data -%}
+- [{{ d.title | safe }}]({{ meta.url }}{{ company.url }}): {{ d.description | safe }}
+  Region: {{ companyHelpers.getRegionLabel(d.region) | safe }}. Remote policy: {{ companyHelpers.getRemotePolicyLabel(d.remote_policy) }}. Size: {{ companyHelpers.getCompanySizeLabel(d.company_size) }}.{% if d.technologies and d.technologies.length %} Technologies: {% for t in d.technologies %}{{ companyHelpers.getTechLabel(t) | safe }}{% if not loop.last %}, {% endif %}{% endfor %}.{% endif %} Website: {{ d.website | safe }}{% if d.careers_url %}. Careers: {{ d.careers_url | safe }}{% endif %}
+{% endfor %}

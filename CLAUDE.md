@@ -109,7 +109,11 @@ Site search is powered by [Pagefind](https://pagefind.app/):
 Legacy URL redirects are auto-generated in `src/common/_redirects.njk`:
 
 - Old company URLs (`/company-slug`) redirect to new format (`/companies/company-slug/`)
+- Renamed and removed companies are listed in `src/_data/legacyCompanySlugs.json`. Renamed slugs redirect to the current profile, and removed ones redirect to `/companies/`. **When you delete or rename a company file, add its old slug there**, or its old URLs will 404.
+- Stale `/{page}/humans.txt` requests (from an old relative `<link rel="author">`) redirect to `/humans.txt`
 - Blog subdomain redirects from old WordPress site
+
+Spacefast allows at most 2,000 exact-path redirect rules and 100 pattern rules (`*` or `:name`). Each company uses one or two rules. Check the count with `grep -cE '^\s*/' dist/_redirects` after a build.
 
 ## Analytics
 
@@ -129,6 +133,10 @@ Carbon Ads (ethical, developer-focused) — only loads in production builds.
 - Cover format with automatic classic fallback
 
 ## SEO
+
+### llms.txt
+
+`src/common/llms.njk` generates `/llms.txt` (site overview and browse links, following the llmstxt.org format), and `src/common/llms-full.njk` generates `/llms-full.txt` (every company with its region, remote policy, size, technologies and description).
 
 ### AI Bot Policy
 

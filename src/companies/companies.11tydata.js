@@ -33,6 +33,7 @@ export default {
 
       // Clean up markdown
       text = text
+        .replace(/^#{1,6}\s+/gm, '')               // Strip Markdown heading markers
         .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')  // [text](url) -> text
         .replace(/[*_`]/g, '')                     // Remove *, _, `
         .replace(/\n+/g, ' ')                      // Newlines to spaces
