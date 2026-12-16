@@ -1,5 +1,36 @@
 [
   {
+    "version": "4.19.0",
+    "date": "2026-12-16",
+    "summary": "Fewer dead links from old company addresses, a new llms.txt for AI tools, and Serbyte now listed in the directory",
+    "changes": [
+      {
+        "type": "added",
+        "description": "<a href=\"/llms.txt\">llms.txt</a> gives AI assistants and agents an overview of the site, and <a href=\"/llms-full.txt\">llms-full.txt</a> lists every company with its region, remote policy, size, technologies and a short description"
+      },
+      {
+        "type": "fixed",
+        "description": "Old addresses for companies that have been renamed now redirect to their current profile (88 companies), and addresses for removed companies redirect to the <a href=\"/companies/\">company directory</a> (105 companies). Before, many of them showed a “not found” page"
+      },
+      {
+        "type": "fixed",
+        "description": "Every page linked to <code>humans.txt</code> with a relative address, which sent crawlers to hundreds of pages that don't exist. The link now points to <a href=\"/humans.txt\">/humans.txt</a>, and old links redirect there"
+      },
+      {
+        "type": "fixed",
+        "description": "Company: <a href=\"/companies/serbyte-web-design-development/\">Serbyte Web Design &amp; Development</a> now appears in the directory, browse pages and search. Its profile had been added in the wrong folder, so it showed only as a standalone page"
+      },
+      {
+        "type": "fixed",
+        "description": "Company page descriptions in search results no longer start with stray Markdown heading marks"
+      },
+      {
+        "type": "changed",
+        "description": "Dependency updates: bcp-47, caniuse-lite, colorjs.io, js-yaml and postcss-selector-parser"
+      }
+    ]
+  },
+  {
     "version": "4.18.1",
     "date": "2026-12-07",
     "summary": "The site has moved from Netlify to Spacefast, and updates now go live in versioned releases",
