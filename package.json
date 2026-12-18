@@ -53,7 +53,7 @@
     "js-yaml": "^5.5.1",
     "markdown-it": "^14.3.3",
     "markdown-it-abbr": "^2.0.0",
-    "markdown-it-anchor": "^9.2.0",
+    "markdown-it-anchor": "^10.1.0",
     "markdown-it-attrs": "^5.0.1",
     "markdown-it-emoji": "^3.1.0",
     "markdown-it-footnote": "^4.0.0",
