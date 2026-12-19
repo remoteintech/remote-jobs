@@ -1,8 +1,8 @@
 ---
-title: "Taskdesk"
-slug: taskdesk
-website: https://taskdesk.dev
-careers_url: https://taskdesk.dev/careers.html
+title: "Dreamshift"
+slug: dreamshift
+website: https://dreamshift.dev
+careers_url: https://dreamshift.dev/careers.html
 region: worldwide
 remote_policy: fully-remote
 company_size: tiny
@@ -17,7 +17,7 @@ technologies:
 
 ## Company blurb
 
-Taskdesk is an open-source (MIT) app that runs software agents on your own server from start to finish, with web, desktop and phone apps so people stay in control. All of our work happens in public on GitHub: https://github.com/taskdeskdev/taskdesk
+Dreamshift is an open-source (MIT) app that runs software agents on your own server from start to finish, with web, desktop and phone apps so people stay in control. All of our work happens in public on GitHub: https://github.com/dreamshiftdev/dreamshift
 
 ## Company size
 
@@ -37,4 +37,4 @@ TypeScript, Node.js, React, Electron, Swift, Kotlin, Linux
 
 ## How to apply
 
-See our careers page: https://taskdesk.dev/careers.html. Email your CV and a few lines about something you built to jobs@taskdesk.dev. Optional: send a pull request to Taskdesk on GitHub in addition to your CV.
+See our careers page: https://dreamshift.dev/careers.html. Email your CV and a few lines about something you have already built to hiring@dreamshift.dev.
