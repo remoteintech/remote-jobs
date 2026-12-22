@@ -68,9 +68,8 @@ To add a company, see [`CONTRIBUTING.md`](CONTRIBUTING.md).
 ## Key Configuration Files
 
 - `eleventy.config.js` — Main Eleventy config (imports from src/_config/)
-- `src/_config/collections.js` — Company and blog collections
+- `src/_config/collections.js` — Company and blog collections, and the browse page tags with counts (`getCompanyTags`)
 - `src/_data/companyHelpers.js` — Tech labels, region labels, featured companies
-- `src/_data/companyTags.js` — Generates browse page tags with counts
 - `src/_data/meta.js` — Site metadata (title, description, analytics)
 - `src/common/_redirects.njk` — Generates `dist/_redirects`, which Spacefast reads as routing rules (auto-generates company redirects)
 - `sf.jsonc` — Spacefast build settings (header rules here are not applied; use `_headers`)
