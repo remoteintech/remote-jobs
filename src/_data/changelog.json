@@ -1,5 +1,20 @@
 [
   {
+    "version": "4.20.0",
+    "date": "2026-12-22",
+    "summary": "Predict Mobile has left the directory at the company's request, plus dependency updates",
+    "changes": [
+      {
+        "type": "removed",
+        "description": "Company: Predict Mobile, at the company's request. Its old addresses now show a note that it's no longer listed, with links to <a href=\"/companies/\">browse</a> and <a href=\"/search/\">search</a>"
+      },
+      {
+        "type": "changed",
+        "description": "Dependency updates: flatted, markdown-it-anchor, on-finished, posthtml-render and semver"
+      }
+    ]
+  },
+  {
     "version": "4.19.0",
     "date": "2026-12-16",
     "summary": "Fewer dead links from old company addresses, a new llms.txt for AI tools, and Serbyte now listed in the directory",
