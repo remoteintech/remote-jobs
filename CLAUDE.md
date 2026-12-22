@@ -19,7 +19,7 @@ src/
 ├── _layouts/           # Page layouts (base, page, post, company)
 ├── _includes/          # Partials, components, and WebC components
 ├── _config/            # Eleventy configuration (collections, filters, plugins)
-├── _data/              # Global data files (navigation, meta, companyTags)
+├── _data/              # Global data files (navigation, meta, labels, legacy company slugs)
 └── assets/             # Static assets (CSS, JS, fonts, images)
 
 dist/                   # Build output (gitignored)
@@ -71,7 +71,7 @@ To add a company, see [`CONTRIBUTING.md`](CONTRIBUTING.md).
 - `src/_config/collections.js` — Company and blog collections, and the browse page tags with counts (`getCompanyTags`)
 - `src/_data/companyHelpers.js` — Tech labels, region labels, featured companies
 - `src/_data/meta.js` — Site metadata (title, description, analytics)
-- `src/common/_redirects.njk` — Generates `dist/_redirects`, which Spacefast reads as routing rules (auto-generates company redirects)
+- `src/common/_redirects.njk` — Generates `dist/_redirects`, which Spacefast reads as routing rules. Old company addresses are handled by `src/common/404.njk` instead (see Redirects)
 - `sf.jsonc` — Spacefast build settings (header rules here are not applied; use `_headers`)
 - `src/common/_headers.njk` — Generates `dist/_headers` (response headers, read by Spacefast)
 
