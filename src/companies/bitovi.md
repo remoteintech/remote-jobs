@@ -9,7 +9,7 @@ company_size: medium
 technologies:
   - javascript
 addedAt: 2016-02-06
-updatedAt: 2026-12-28
+updatedAt: 2018-06-22
 ---
 
 ## Company blurb
