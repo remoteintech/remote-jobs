@@ -1,7 +1,8 @@
 ---
 title: "Figma"
 slug: figma
-website: https://www.figma.com/careers/
+website: https://www.figma.com/
+careers_url: https://www.figma.com/careers/
 region: americas
 remote_policy: hybrid
 company_size: enterprise
@@ -13,4 +14,14 @@ addedAt: 2026-01-17
 updatedAt: 2026-01-17
 ---
 
-Figma is a collaborative interface design tool used by over 90 million users worldwide. The browser-based platform enables real-time collaboration for designers and development teams building digital products. Figma operates a hybrid model with hub offices in major cities including San Francisco, New York, Berlin, Paris, Tokyo, and London, while supporting remote work for employees in the US and Canada.
+## Company blurb
+
+Figma makes collaborative design tools that let designers and developers work on the same interface in real time.
+
+## Remote status
+
+Figma hires for remote roles in the US and Canada as well as roles based in its offices. Check the location on each opening.
+
+## How to apply
+
+Browse [Figma’s careers page](https://www.figma.com/careers/) and select a role to see its requirements and application form.
