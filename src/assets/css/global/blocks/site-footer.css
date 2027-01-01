@@ -1,11 +1,18 @@
-.site-footer {
-  --cluster-horizontal-alignment: center;
-}
-
-/* increase tab size */
-.site-footer a:not(.creator a) {
+/* increase tap size, keeping the outer links in line with the page edges */
+.site-footer__links a {
   padding: var(--space-xs);
 }
+
+.site-footer__links {
+  margin-inline: calc(var(--space-xs) * -1);
+}
+
+.site-footer__meta {
+  border-block-start: 1px solid var(--color-bg-accent-2);
+  margin-block-start: var(--space-s);
+  padding-block-start: var(--space-m);
+}
+
 .site-footer .creator a:hover {
   color: transparent;
   background-image: var(--gradient-rainbow);

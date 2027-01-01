@@ -1,5 +1,24 @@
 [
   {
+    "version": "4.22.0",
+    "date": "2027-01-01",
+    "summary": "A tidier footer and search boxes that are easier to read",
+    "changes": [
+      {
+        "type": "changed",
+        "description": "The footer has a clearer layout, with page links and icons on one row and the copyright and credits on another. The version number is now part of the changelog link instead of a second link to the same page"
+      },
+      {
+        "type": "fixed",
+        "description": "On the <a href=\"/search/\">search page</a>, the magnifier icon no longer sits on top of what you type, and long searches no longer run under the Clear button"
+      },
+      {
+        "type": "fixed",
+        "description": "In dark mode, the search boxes in the menu and on the <a href=\"/companies/\">companies page</a> no longer have a white Clear button, and their magnifier icon is easier to see"
+      }
+    ]
+  },
+  {
     "version": "4.21.0",
     "date": "2027-01-01",
     "summary": "Five new companies: Angzoft, Depot, Dreamshift, GTM Engine and Mastra",

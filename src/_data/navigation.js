@@ -32,7 +32,8 @@ export default {
     },
     {
       text: 'Changelog',
-      url: '/changelog/'
+      url: '/changelog/',
+      showVersion: true
     }
   ]
 };
