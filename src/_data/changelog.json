@@ -35,6 +35,10 @@
       {
         "type": "fixed",
         "description": "Company profiles sent in as pull requests are checked automatically again, after a GitHub change had stopped the check from running"
+      },
+      {
+        "type": "changed",
+        "description": "Dependency updates, including security fixes: glob, js-yaml, minimatch, pagefind, rimraf, sanitize-html, source-map-js and ws"
       }
     ]
   },
