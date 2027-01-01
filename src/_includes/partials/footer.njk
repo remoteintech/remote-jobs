@@ -1,39 +1,26 @@
 <footer class="site-footer mt-l-xl py-s-m">
   <div class="wrapper">
-    <div class="site-footer__links | repel">
-      <nav class="cluster gutter-2xs text-step-0" aria-label="{{ meta.navigation.ariaBottom }}">
-        {% for item in navigation.bottom %}
-          <a
-            href="{{ item.url }}"
-            {{
-              helpers.getLinkActiveState(item.url,
-              page.url)
-              |
-              safe
-            }}
-            >{{ item.text }}{% if item.showVersion %} <small>v{{ pkg.version }}</small>{% endif %}</a
-          >
-        {% endfor %}
-      </nav>
-
-      <nav class="cluster gutter-2xs" aria-label="{{ meta.navigation.ariaPlatforms }}">
-        <!-- gets the first item from the feed loop set in meta -->
-        <a href="{{ meta.blog.feedLinks[0].url }}" rel="alternate" type="{{ meta.blog.feedLinks[0].type }}">
-          <span class="visually-hidden">{{ meta.blog.feedLinks[0].title }}</span>
-          {% svg "misc/rss" %}
-        </a>
-
-        {% for key, value in personal.platforms %}
-          {% if value != "" %}
-            <!-- regular platforms -->
-            <a class="no-indicator" href="{{ value }}" rel="me">
-              <span class="visually-hidden">{{ key | capitalize }}</span>
-              {% svg 'platform/' + key %}
-            </a>
-          {% endif %}
-        {% endfor %}
-      </nav>
-    </div>
+    <nav class="site-footer__nav | grid" aria-label="{{ meta.navigation.ariaBottom }}">
+      {% for group in navigation.bottom %}
+        <div>
+          <h2 class="site-footer__heading" id="footer-nav-{{ loop.index }}">{{ group.heading }}</h2>
+          <ul role="list" aria-labelledby="footer-nav-{{ loop.index }}">
+            {% for item in group.items %}
+              <li>
+                <a
+                  class="no-indicator"
+                  href="{{ item.url }}"
+                  {% if item.rel %}rel="{{ item.rel }}"{% endif %}
+                  {% if item.type %}type="{{ item.type }}"{% endif %}
+                  {{ helpers.getLinkActiveState(item.url, page.url) | safe }}
+                  >{% if item.showVersion %}<span class="visually-hidden">{{ item.text }} </span>v{{ pkg.version }}{% else %}{{ item.text }}{% endif %}</a
+                >
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endfor %}
+    </nav>
 
     <div class="site-footer__meta | repel text-step-min-1">
       <p>&copy; {% year %} <a href="/" {{ indicateActiveHome }}><span class="font-display">{{ meta.siteName }}</span></a></p>

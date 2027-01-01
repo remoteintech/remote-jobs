@@ -6,7 +6,7 @@
     "changes": [
       {
         "type": "changed",
-        "description": "The footer has a clearer layout, with page links and icons on one row and the copyright and credits on another. The version number is now part of the changelog link instead of a second link to the same page"
+        "description": "The footer now groups its links into columns, so every main page is a click away from the bottom of any page. The version number is the only link to this changelog, instead of two links side by side"
       },
       {
         "type": "fixed",

@@ -1,10 +1,18 @@
-/* increase tap size, keeping the outer links in line with the page edges */
-.site-footer__links a {
-  padding: var(--space-xs);
+.site-footer__nav {
+  --grid-placement: auto-fit;
+  --grid-min-item-size: 8rem;
 }
 
-.site-footer__links {
-  margin-inline: calc(var(--space-xs) * -1);
+.site-footer__heading {
+  color: var(--color-text-accent);
+  font-size: var(--size-step-min-1);
+  margin-block-end: var(--space-2xs);
+}
+
+/* block links with padding make comfortable tap targets */
+.site-footer__nav a {
+  display: inline-block;
+  padding-block: var(--space-2xs);
 }
 
 .site-footer__meta {
