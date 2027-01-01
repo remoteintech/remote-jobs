@@ -13,6 +13,7 @@ technologies:
   - mobile
   - nosql
   - ml
+addedAt: 2026-10-29
 ---
 
 ## Company blurb

@@ -12,6 +12,7 @@ technologies:
   - react
   - postgres
   - sql
+addedAt: 2027-01-01
 ---
 
 ## Company blurb

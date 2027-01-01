@@ -9,6 +9,7 @@ company_size: small
 technologies:
   - typescript
   - cloud
+addedAt: 2027-01-01
 ---
 
 ## Company blurb

@@ -12,6 +12,7 @@ technologies:
   - python
   - javascript
   - devops
+addedAt: 2024-09-06
 ---
 
 ## Company blurb
