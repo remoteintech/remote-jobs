@@ -216,7 +216,7 @@ const companyFiles = [];
 const oldFormatFiles = [];
 
 for (const file of args) {
-  // Strip pr-head/ prefix used in pull_request_target checkout
+  // Strip pr-head/ prefix used by the validation workflows
   const normalized = file.replace(/^pr-head\//, "");
   if (normalized.startsWith("company-profiles/")) {
     oldFormatFiles.push(normalized);

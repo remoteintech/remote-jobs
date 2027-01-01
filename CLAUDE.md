@@ -212,7 +212,8 @@ Ad-hoc maintainer tooling lives in `scripts/`. See `scripts/README.md` for the l
 ## GitHub Actions
 
 - **CI** (`.github/workflows/ci.yml`): Runs on push/PR to main. Builds the site with Node 22.
-- **Validate Company Profiles** (`.github/workflows/validate-companies.yml`): Runs on PRs that touch company files. Validates frontmatter, enum values, slug/filename match, URL format, and required sections. Posts a PR comment with results and blocks merge on errors.
+- **Validate Company Profiles** (`.github/workflows/validate-companies.yml`): Runs on PRs that touch company files. Validates frontmatter, enum values, slug/filename match, URL format, and required sections. Fails the PR on errors. Uses the `pull_request` trigger because GitHub blocks `pull_request_target` on public repositories.
+- **Comment on Company Validation** (`.github/workflows/comment-company-validation.yml`): Runs after the workflow above and posts the results as a PR comment. It has a write token, so it runs the validator from `main` and only reads the PR's files as data. Changes to it take effect once merged to `main`.
 - **CodeQL** (`.github/workflows/codeql-analysis.yml`): Security scanning on push/PR and weekly schedule.
 
 ## Branch Protection
