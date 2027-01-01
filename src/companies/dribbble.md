@@ -13,6 +13,7 @@ technologies:
   - cloud
   - search
   - nosql
+addedAt: 2026-08-01
 ---
 
 ## Company blurb

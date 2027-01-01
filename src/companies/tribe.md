@@ -6,6 +6,7 @@ careers_url: https://www.tribexyz.com/careers
 region: europe
 remote_policy: fully-remote
 company_size: medium
+addedAt: 2026-02-20
 ---
 
 ## Company blurb

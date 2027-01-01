@@ -14,6 +14,7 @@ technologies:
   - ml
   - sql
   - search
+addedAt: 2026-05-17
 ---
 
 ## Company blurb

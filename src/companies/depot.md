@@ -15,6 +15,7 @@ technologies:
   - docker
   - infrastructure
   - devops
+addedAt: 2027-01-01
 ---
 
 ## Company blurb

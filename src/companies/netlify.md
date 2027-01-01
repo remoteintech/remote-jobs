@@ -11,7 +11,7 @@ technologies:
   - cloud
   - devops
 addedAt: 2026-01-17
-updatedAt: 2026-01-17
+updatedAt: 2027-01-01
 ---
 
 ## Company blurb

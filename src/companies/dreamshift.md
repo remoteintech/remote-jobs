@@ -13,6 +13,7 @@ technologies:
   - linux
   - swift
   - mobile
+addedAt: 2027-01-01
 ---
 
 ## Company blurb

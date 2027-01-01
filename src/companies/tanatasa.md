@@ -15,6 +15,7 @@ technologies:
   - sql
   - cloud
   - ml
+addedAt: 2026-11-14
 ---
 
 ## Company blurb

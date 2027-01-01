@@ -1,5 +1,48 @@
 [
   {
+    "version": "4.21.0",
+    "date": "2027-01-01",
+    "summary": "Five new companies: Angzoft, Depot, Dreamshift, GTM Engine and Mastra",
+    "changes": [
+      {
+        "type": "added",
+        "description": "Company: <a href=\"/companies/angzoft/\">Angzoft</a>"
+      },
+      {
+        "type": "added",
+        "description": "Company: <a href=\"/companies/depot/\">Depot</a>"
+      },
+      {
+        "type": "added",
+        "description": "Company: <a href=\"/companies/dreamshift/\">Dreamshift</a>"
+      },
+      {
+        "type": "added",
+        "description": "Company: <a href=\"/companies/gtm-engine/\">GTM Engine</a>"
+      },
+      {
+        "type": "added",
+        "description": "Company: <a href=\"/companies/mastra/\">Mastra</a>"
+      },
+      {
+        "type": "changed",
+        "description": "Company: <a href=\"/companies/mattermost/\">Mattermost</a> and <a href=\"/companies/netlify/\">Netlify</a> now have remote status and how to apply sections, and their website links go to their main sites instead of their careers pages"
+      },
+      {
+        "type": "fixed",
+        "description": "Eight companies had no added date, so they could never appear under Recently Added on the homepage: <a href=\"/companies/bigdata-boutique/\">BigData Boutique</a>, <a href=\"/companies/datawebot/\">datawebot</a>, <a href=\"/companies/dribbble/\">Dribbble</a>, <a href=\"/companies/renee-space/\">Renée Space</a>, <a href=\"/companies/searchapi/\">SearchApi</a>, <a href=\"/companies/seo-inc/\">SEO Inc.</a>, <a href=\"/companies/tanatasa/\">Tanatasa</a> and <a href=\"/companies/tribe/\">Tribe</a>"
+      },
+      {
+        "type": "fixed",
+        "description": "Company profiles sent in as pull requests are checked automatically again, after a GitHub change had stopped the check from running"
+      },
+      {
+        "type": "changed",
+        "description": "Dependency updates, including security fixes: glob, js-yaml, minimatch, pagefind, rimraf, sanitize-html, source-map-js and ws"
+      }
+    ]
+  },
+  {
     "version": "4.20.0",
     "date": "2026-12-22",
     "summary": "Predict Mobile has left the directory at the company's request, plus dependency updates",

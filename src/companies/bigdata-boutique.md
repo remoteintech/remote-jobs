@@ -14,6 +14,7 @@ technologies:
   - devops
   - sql
   - nosql
+addedAt: 2026-03-08
 ---
 
 ## Company blurb
