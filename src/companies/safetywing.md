@@ -7,9 +7,8 @@ region: worldwide
 remote_policy: remote-first
 company_size: medium
 technologies:
-  - typescript
   - react
-  - nodejs
+addedAt: 2027-01-02
 ---
 
 ## Company blurb
@@ -18,19 +17,23 @@ SafetyWing builds health and insurance products for remote companies and remote 
 
 ## Company size
 
-A distributed team of over 100 people working from countries all over the world.
+A distributed team of people from more than 60 countries.
 
 ## Remote status
 
-Remote-first: the team is distributed worldwide and the company builds its products for remote workers. There is a small hub in San Francisco, USA, but roles are remote by default.
+Remote-first: the team is distributed worldwide and the company builds its products for remote workers. Other than a few scheduled team meetings, people choose how they work, and teams meet in person from time to time.
 
 ## Region
 
 Worldwide
 
+## Office locations
+
+San Francisco, USA and Oslo, Norway.
+
 ## Company technologies
 
-TypeScript, React, Node.js
+React
 
 ## How to apply
 

@@ -11,7 +11,7 @@ technologies:
   - rust
   - sql
 addedAt: 2026-01-17
-updatedAt: 2026-01-17
+updatedAt: 2027-01-02
 ---
 
 ## Company blurb

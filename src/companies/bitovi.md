@@ -2,14 +2,14 @@
 title: "Bitovi"
 slug: bitovi
 website: https://bitovi.com/
-careers_url: https://www.bitovi.com/about/jobs
+careers_url: https://www.bitovi.com/careers
 region: americas-europe
 remote_policy: remote-first
 company_size: medium
 technologies:
   - javascript
 addedAt: 2016-02-06
-updatedAt: 2018-06-22
+updatedAt: 2027-01-02
 ---
 
 ## Company blurb
@@ -38,4 +38,4 @@ Headquarters in Chicago, USA.
 
 ## How to apply
 
-[Jobs site](https://www.bitovi.com/about/jobs)
+[Careers page](https://www.bitovi.com/careers)
