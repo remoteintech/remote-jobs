@@ -124,8 +124,9 @@ function buildComment(result) {
     body += 'technologies:\n';
     body += '  - javascript\n';
     body += '  - python\n';
+    body += `addedAt: ${new Date().toISOString().slice(0, 10)}\n`;
     body += '---\n\n';
-    body += '> **Note:** `addedAt` and `updatedAt` dates are managed by maintainers — do not include them in your PR.\n\n';
+    body += '> **Note:** set `addedAt` to the date you open your PR. `updatedAt` is managed by maintainers — do not include it.\n\n';
     body += '## Company blurb\n\n';
     body += 'A short description of your company.\n\n';
     body += '## Remote status\n\n';

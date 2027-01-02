@@ -23,6 +23,7 @@ company_size: small
 technologies:
   - javascript
   - python
+addedAt: 2026-01-31
 ---
 ```
 
@@ -43,9 +44,10 @@ Optional but commonly used: `## Company size`, `## Region`, `## Company technolo
 | `region` | `worldwide`, `americas`, `europe`, `americas-europe`, `asia-pacific`, `other` |
 | `remote_policy` | `fully-remote`, `remote-first`, `hybrid`, `remote-friendly` |
 | `company_size` | `tiny` (1-10), `small` (11-50), `medium` (51-200), `large` (201-1000), `enterprise` (1000+) |
+| `addedAt` | the date you open your PR, as `YYYY-MM-DD` (new companies only) |
 | `technologies` | any of: `javascript`, `typescript`, `react`, `nodejs`, `python`, `ruby`, `go`, `java`, `php`, `rust`, `dotnet`, `elixir`, `scala`, `swift`, `cloud`, `devops`, `docker`, `kubernetes`, `infrastructure`, `linux`, `mobile`, `data`, `ml`, `sql`, `postgres`, `nosql`, `search`, `graphql`, `api` |
 
-> The `addedAt` and `updatedAt` date fields are managed by maintainers — please don't include them in your PR.
+> If you're updating an existing company, leave its `addedAt` as it is. `updatedAt` is managed by maintainers — please don't add or change it.
 
 ## Validation
 
