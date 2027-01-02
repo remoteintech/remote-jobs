@@ -122,6 +122,9 @@ Fathom Analytics (privacy-focused) — only loads in production builds.
 
 - Site ID configured in `src/_data/meta.js`
 - 404 errors tracked via custom event with the attempted URL path
+- `src/assets/scripts/site-events.js` counts clicks and feature use. Events: `Visit: <company>`, `Click: jobs`, `Click: website`, `Filter: region`, `Search: used`, `Search: no results`, `Contribute: add`, `Contribute: edit`. They never include search text or the filter value chosen, and each search event is sent at most once per page view
+- Mark up elements with `data-track-outbound="<company>"` plus `data-track-link="jobs|website"` (company links), `data-track-contribute="add|edit"` (contribution links) or `data-track-filter="<name>"` (any form control; sends `Filter: <name>` on change)
+- Don't use `q` as an address parameter, because Fathom records it. Search uses `?query=`
 
 ## SEO
 
