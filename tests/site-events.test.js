@@ -58,7 +58,9 @@ test('a search is counted once, after typing stops, without its text', () => {
 
 test('a search with results, cleared text and text filled in by the page', () => {
   const s = setup();
-  s.type('filled in', false); s.type('   '); s.wait();
+  s.type('filled in', false); s.wait();
+  assert.deepEqual(s.names(), []);
+  s.type('   '); s.wait();
   assert.deepEqual(s.names(), []);
   s.page.message = '19 results for gitlab';
   s.type('gitlab'); s.wait(); s.wait();
