@@ -17,7 +17,7 @@ Thank you for your interest in contributing! This repository maintains a list of
 
 - You are an employee of the company (or can verify the information)
 - Company directly hires employees (no bootcamps/freelance platforms)
-- Company offers genuine remote work opportunities
+- Company offers genuine remote work opportunities: permanent salaried or hourly roles, not fixed-term, project-based, freelance or commission-only
 - Company is in or around the tech industry
 - `careers_url` points at the company's own careers page, not a page selling its services to clients
 
