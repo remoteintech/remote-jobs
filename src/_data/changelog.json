@@ -1,5 +1,32 @@
 [
   {
+    "version": "4.22.0",
+    "date": "2027-01-01",
+    "summary": "No more ads, a tidier footer and search boxes that are easier to read",
+    "changes": [
+      {
+        "type": "removed",
+        "description": "Carbon Ads. Pages now use their full width, and the <a href=\"/privacy/\">privacy policy</a> no longer has an advertising section"
+      },
+      {
+        "type": "changed",
+        "description": "The footer now groups its links into columns, so every main page is a click away from the bottom of any page. The version number is the only link to this changelog, instead of two links side by side"
+      },
+      {
+        "type": "fixed",
+        "description": "On the <a href=\"/search/\">search page</a>, the magnifier icon no longer sits on top of what you type, and long searches no longer run under the Clear button"
+      },
+      {
+        "type": "fixed",
+        "description": "In dark mode, the search boxes in the menu and on the <a href=\"/companies/\">companies page</a> no longer have a white Clear button, and their magnifier icon is easier to see"
+      },
+      {
+        "type": "fixed",
+        "description": "Long words in post titles no longer make the <a href=\"/blog/\">blog page</a> too wide on phones"
+      }
+    ]
+  },
+  {
     "version": "4.21.0",
     "date": "2027-01-01",
     "summary": "Five new companies: Angzoft, Depot, Dreamshift, GTM Engine and Mastra",

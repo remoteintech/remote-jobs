@@ -1,11 +1,26 @@
-.site-footer {
-  --cluster-horizontal-alignment: center;
+.site-footer__nav {
+  --grid-placement: auto-fit;
+  --grid-min-item-size: 8rem;
 }
 
-/* increase tab size */
-.site-footer a:not(.creator a) {
-  padding: var(--space-xs);
+.site-footer__heading {
+  color: var(--color-text-accent);
+  font-size: var(--size-step-min-1);
+  margin-block-end: var(--space-2xs);
 }
+
+/* block links with padding make comfortable tap targets */
+.site-footer__nav a {
+  display: inline-block;
+  padding-block: var(--space-2xs);
+}
+
+.site-footer__meta {
+  border-block-start: 1px solid var(--color-bg-accent-2);
+  margin-block-start: var(--space-s);
+  padding-block-start: var(--space-m);
+}
+
 .site-footer .creator a:hover {
   color: transparent;
   background-image: var(--gradient-rainbow);
