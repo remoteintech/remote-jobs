@@ -153,7 +153,7 @@
           input.focus();
           input.addEventListener('input', function() {
             if (this.value.trim()) {
-              viewAllLink.href = '/search/?q=' + encodeURIComponent(this.value);
+              viewAllLink.href = '/search/?query=' + encodeURIComponent(this.value);
               viewAllLink.hidden = false;
             } else {
               viewAllLink.hidden = true;

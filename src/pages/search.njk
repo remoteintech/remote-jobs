@@ -5,6 +5,17 @@ description: 'Search Remote In Tech for companies, technologies, and more'
 layout: page
 ---
 
+<script>
+  // Fathom records a `q` parameter, so old ?q= links become ?query= before it loads.
+  (function () {
+    var params = new URLSearchParams(location.search);
+    if (!params.has('q')) return;
+    if (!params.has('query')) params.set('query', params.get('q'));
+    params.delete('q');
+    history.replaceState(null, '', location.pathname + '?' + params + location.hash);
+  })();
+</script>
+
 <div class="search-page">
   <div id="search-results"></div>
 </div>
@@ -94,7 +105,7 @@ layout: page
 
   // Check for query parameter and trigger search
   const urlParams = new URLSearchParams(window.location.search);
-  const query = urlParams.get('q');
+  const query = urlParams.get('query');
   if (query) {
     // Set the search input value and trigger search
     const input = document.querySelector('.pagefind-ui__search-input');
