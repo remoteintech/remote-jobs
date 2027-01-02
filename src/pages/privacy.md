@@ -19,7 +19,9 @@ This website uses [Fathom Analytics](https://usefathom.com/), a privacy-focused 
 - Browser and device type (aggregated, not individual)
 - Country-level location (not precise location)
 - Clicks on company links (which company, and whether the link goes to its jobs page or main website)
-- Use of site features, such as searching, filtering or starting a contribution (but not what you search for or which filter option you choose)
+- Use of site features, such as searching (including whether anything was found), filtering or starting a contribution, but not what you search for or which filter option you choose
+- Addresses that lead to a "not found" page
+- Roughly how long a page is open
 
 **What Fathom does NOT collect:**
 - No cookies are used

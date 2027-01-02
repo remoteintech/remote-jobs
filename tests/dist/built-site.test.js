@@ -33,12 +33,20 @@ test('every type size that is used is defined', () => {
 
 test('only the live site is counted, and search text is kept out of `q`', () => {
   assert.match(page('index.html'), /data-included-domains="remoteintech\.company"/);
-  const linked = pages.filter(file => /\/(search|companies)\/\?q=/.test(readFileSync(file, 'utf8')));
+  // Only this site's own links: a company's careers URL may well contain /search/?q=.
+  const ownLink = /["'](?:https:\/\/remoteintech\.company)?\/(?:search|companies)\/\?q=/;
+  const linked = pages.filter(file => ownLink.test(readFileSync(file, 'utf8')));
   assert.deepEqual(linked, []);
   const script = page('search/index.html').match(/<script>([^<]*params\.has\('q'\)[^<]*)<\/script>/)[1];
-  for (const [before, after] of [['?q=a%20b', '/search/?query=a+b'], ['?q=x&query=y', '/search/?query=y'], ['?query=z', null]]) {
+  const cases = [
+    ['?q=a%20b', '', '/search/?query=a+b'],
+    ['?q=x&query=y', '', '/search/?query=y'],
+    ['?query=z', '', null],
+    ['?q=x&y=1', '#h', '/search/?y=1&query=x#h']
+  ];
+  for (const [before, hash, after] of cases) {
     let result = null;
-    new Function('location', 'history', script)({search: before, pathname: '/search/', hash: ''}, {replaceState: (a, b, url) => (result = url)});
+    new Function('location', 'history', script)({search: before, pathname: '/search/', hash}, {replaceState: (a, b, url) => (result = url)});
     assert.equal(result, after);
   }
 });

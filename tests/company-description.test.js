@@ -11,6 +11,17 @@ test('company descriptions are plain text', () => {
   assert.equal(describe("\n## Company blurb\n\nWe're small & remote.\n"), "We're small & remote.");
 });
 
+test('only real tags are stripped, and autolinks keep their address', () => {
+  assert.equal(describe('\n## Company blurb\n\nFor teams of <50 people and >10 offices.\n'), 'For teams of <50 people and >10 offices.');
+  assert.equal(describe('\n## Company blurb\n\nTry it at <https://mixmax.com>.\n'), 'Try it at https://mixmax.com.');
+  assert.equal(describe('\n## Company blurb\n\nAcme<br/> ships <!-- [1] --><em>fast</em>.\n'), 'Acme ships fast.');
+});
+
+test('HTML entities are decoded once', () => {
+  assert.equal(describe('\n## Company blurb\n\nR&amp;D for &quot;A&nbsp;B&quot; isn&#39;t &lt;slow&gt;.\n'), 'R&D for "A B" isn\'t <slow>.');
+  assert.equal(describe('\n## Company blurb\n\nWrite &amp;lt; in HTML.\n'), 'Write &lt; in HTML.');
+});
+
 test('a profile without a blurb heading uses its first paragraph', () => {
   assert.equal(describe('\nSlack is a messaging app.\n\n## Remote status\n'), 'Slack is a messaging app.');
 });

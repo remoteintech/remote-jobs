@@ -22,6 +22,8 @@ src/
 ├── _data/              # Global data files (navigation, meta, labels, legacy company slugs)
 └── assets/             # Static assets (CSS, JS, fonts, images)
 
+tests/                  # Node tests; tests/dist/ checks the built site
+
 dist/                   # Build output (gitignored)
 ```
 
@@ -32,6 +34,8 @@ npm run start           # Development server with hot reload
 npm run build           # Production build (clean + eleventy + pagefind)
 npm run build:11ty      # Eleventy build only (faster for testing)
 npm run clean           # Remove dist and generated files
+npm test                # Tests of the source (tests/*.test.js)
+npm run test:dist       # Tests of the built site; run a build first
 ```
 
 ## Company Profiles
@@ -204,7 +208,7 @@ Ad-hoc maintainer tooling lives in `scripts/`. See `scripts/README.md` for the l
 
 ## GitHub Actions
 
-- **CI** (`.github/workflows/ci.yml`): Runs on push/PR to main. Builds the site with Node 22.
+- **CI** (`.github/workflows/ci.yml`): Runs on push/PR to main. Runs the tests, builds the site with Node 22, then tests the built site.
 - **Validate Company Profiles** (`.github/workflows/validate-companies.yml`): Runs on PRs that touch company files. Validates frontmatter, enum values, slug/filename match, URL format, and required sections. Fails the PR on errors. Uses the `pull_request` trigger because GitHub blocks `pull_request_target` on public repositories.
 - **Comment on Company Validation** (`.github/workflows/comment-company-validation.yml`): Runs after the workflow above and posts the results as a PR comment. It has a write token, so it runs the validator from `main` and only reads the PR's files as data. Changes to it take effect once merged to `main`.
 - **CodeQL** (`.github/workflows/codeql-analysis.yml`): Security scanning on push/PR and weekly schedule.

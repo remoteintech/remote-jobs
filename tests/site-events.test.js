@@ -67,6 +67,12 @@ test('a search with results, cleared text and text filled in by the page', () =>
   assert.deepEqual(s.names(), ['Search: used']);
 });
 
+test('text cleared before the wait is over is not counted', () => {
+  const s = setup();
+  s.type('abc'); s.type('   '); s.wait();
+  assert.deepEqual(s.names(), []);
+});
+
 test('nothing runs when Fathom is blocked', () => {
   assert.deepEqual(Object.keys(setup({blocked: true}).listeners), []);
 });

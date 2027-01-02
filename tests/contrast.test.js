@@ -10,11 +10,9 @@ const tokens = Object.fromEntries(
 const declarations = block => Object.fromEntries([...block.matchAll(/(--color-[\w-]+):\s*([^;]+);/g)].map(m => [m[1], m[2]]));
 const block = start => css.slice(css.indexOf(start), css.indexOf('}', css.indexOf(start)));
 const light = {...tokens, ...declarations(block("/* Light theme */"))};
-const themes = {
-  light,
-  'dark (system)': {...light, ...declarations(block('@media (prefers-color-scheme: dark)'))},
-  'dark (chosen)': {...light, ...declarations(block(":root[data-theme='dark']"))}
-};
+const darkSystem = declarations(block('@media (prefers-color-scheme: dark)'));
+const darkChosen = declarations(block(":root[data-theme='dark']"));
+const themes = {light, 'dark (system)': {...light, ...darkSystem}, 'dark (chosen)': {...light, ...darkChosen}};
 const resolve = (theme, name) => {
   const value = theme[name];
   return value?.startsWith('var(') ? resolve(theme, value.slice(4, -1)) : value;
@@ -33,6 +31,10 @@ const pairs = [
   ['primary', 'bg'], ['primary', 'bg-accent'], ['secondary', 'bg'], ['tertiary-text', 'bg'],
   ['on-primary', 'primary'], ['on-secondary', 'secondary'], ['dark', 'highlight'], ['dark', 'tertiary']
 ];
+
+test('the two dark theme blocks are identical', () => {
+  assert.deepEqual(darkSystem, darkChosen);
+});
 
 for (const [name, theme] of Object.entries(themes)) {
   test(`text colours are readable: ${name}`, () => {

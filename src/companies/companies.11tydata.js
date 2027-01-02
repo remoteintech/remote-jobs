@@ -35,7 +35,15 @@ export default {
       text = text
         .replace(/^#{1,6}\s+/gm, '')               // Strip Markdown heading markers
         .replace(/^\s*>\s?/gm, '')                // Strip blockquote markers
-        .replace(/<[^>]+>/g, '')                   // Strip HTML tags
+        .replace(/<(https?:\/\/[^>]+)>/g, '$1')   // <https://url> -> https://url
+        .replace(/<!--[\s\S]*?-->/g, '')          // Strip HTML comments
+        .replace(/<\/?[a-z][^>]*>/gi, '')         // Strip HTML tags, but not "<50"
+        .replace(/&lt;/g, '<')                    // Decode entities, which get escaped again
+        .replace(/&gt;/g, '>')
+        .replace(/&quot;/g, '"')
+        .replace(/&#39;/g, "'")
+        .replace(/&nbsp;/g, ' ')
+        .replace(/&amp;/g, '&')                   // Last, so nothing is decoded twice
         .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')  // [text](url) -> text
         .replace(/\[([^\]]+)\]\[[^\]]*\]/g, '$1')  // [text][ref] -> text
         .replace(/\\([\[\]])/g, '$1')              // \[ -> [
