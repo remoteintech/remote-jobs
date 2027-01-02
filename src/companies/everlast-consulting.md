@@ -2,14 +2,23 @@
 title: "Everlast Consulting"
 slug: everlast-consulting
 website: https://kiberatung.de
-careers_url: https://everlastconsulting.jobs.personio.de/job/1570267?_pc=3425495
+careers_url: https://everlastconsulting.jobs.personio.de/
 region: europe
 remote_policy: remote-friendly
 company_size: medium
 technologies:
+  - typescript
+  - react
+  - nodejs
   - python
+  - rust
+  - postgres
+  - cloud
+  - devops
+  - docker
+  - linux
   - ml
-  - api
+addedAt: 2026-12-20
 ---
 
 ## Company blurb
@@ -18,7 +27,13 @@ Everlast Consulting builds AI systems for small and mid-sized companies in Germa
 
 ## Remote status
 
-The AI Engineer role is remote, full-time and permanent. Robotics work happens on site in Munich.
+Remote roles: software and AI engineering, DevOps, marketing, video editing, recruiting and the phone team. Office-based roles: most sales jobs (Neu-Ulm or Munich) and robotics engineering (Munich). Each job ad states whether the role is remote or tied to an office.
+
+Remote staff need to live in Germany.
+
+## Language
+
+German is the working language. The AI Engineer role asks for near-native German. Several other engineering roles ask for C1/C2.
 
 ## Region
 
@@ -26,10 +41,12 @@ Germany
 
 ## Office locations
 
-Biberach an der Riss, Germany
+- Biberach an der Riss, Germany (registered office)
+- Neu-Ulm, Germany
+- Munich, Germany
 
 ## How to apply
 
-Apply on the job page: https://everlastconsulting.jobs.personio.de/job/1570267?_pc=3425495
+Apply on the jobs page: https://everlastconsulting.jobs.personio.de/
 
-Process: 5 minute phone call about the basics, video interview, practical task (1 to 2 hours), 45 minute final interview.
+Process for the AI Engineer role: 5 minute phone call about the basics, video interview, practical task (1 to 2 hours), 45 minute final interview.
