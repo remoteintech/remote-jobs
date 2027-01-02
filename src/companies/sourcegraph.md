@@ -1,9 +1,10 @@
 ---
 title: "Sourcegraph"
 slug: sourcegraph
-website: https://sourcegraph.com/jobs
+website: https://sourcegraph.com/
+careers_url: https://sourcegraph.com/jobs
 region: worldwide
-remote_policy: remote-first
+remote_policy: fully-remote
 company_size: medium
 technologies:
   - go
@@ -14,7 +15,17 @@ technologies:
   - cloud
   - search
 addedAt: 2026-01-17
-updatedAt: 2026-01-17
+updatedAt: 2027-01-02
 ---
 
-Sourcegraph is a code intelligence platform that empowers developers and AI agents to search, understand, and automate changes across large codebases. Their products include deep code search, batch changes for large-scale cross-repository modifications, and code insights for analytics across repositories. Major clients include Uber, Stripe, Dropbox, and Indeed.
+## Company blurb
+
+Sourcegraph builds code search and navigation tools for developers working across large codebases.
+
+## Remote status
+
+Sourcegraph describes its team as global and all-remote. Individual roles can have location requirements.
+
+## How to apply
+
+Choose an opening on [Sourcegraph’s jobs page](https://sourcegraph.com/jobs) to read the role description and apply.
