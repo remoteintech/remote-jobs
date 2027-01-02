@@ -62,14 +62,13 @@
 /* Variants */
 .button[data-button-variant='primary'] {
   --button-bg: var(--color-primary);
-  --button-color: var(--color-light);
-  --button-color: color-mix(in oklab, var(--color-primary) 5%, var(--color-light));
+  --button-color: var(--color-on-primary);
 }
 
 .button[data-button-variant='secondary'] {
   --button-bg: var(--color-secondary);
-  --button-color: var(--color-light);
-  --button-color: color-mix(in oklab, var(--color-secondary) 5%, var(--color-light));
+  --button-color: var(--color-on-secondary);
+  --button-hover-bg: color-mix(in oklab, var(--color-secondary) 90%, var(--color-text));
 }
 
 .button[data-button-variant='tertiary'] {
@@ -86,7 +85,7 @@
 }
 
 .button[data-button-variant='outline']:hover {
-  --button-color: var(--color-light);
+  --button-color: var(--color-on-primary);
 }
 
 .button[data-ghost-button] {

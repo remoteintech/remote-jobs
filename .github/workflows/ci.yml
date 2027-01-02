@@ -24,10 +24,16 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Run tests
+        run: npm test
+
       - name: Build site
         run: npm run build
         env:
           NODE_OPTIONS: '--max-old-space-size=8192'
+
+      - name: Check the built site
+        run: npm run test:dist
 
       - name: Verify build output
         run: |

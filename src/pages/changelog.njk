@@ -43,7 +43,7 @@ description: 'Version history and changelog for Remote In Tech'
 
 {%- css "local" -%}
   .changelog-convention {
-    font-size: var(--size-step--1);
+    font-size: var(--size-step-min-1);
     color: var(--color-text-accent);
   }
 
@@ -67,7 +67,7 @@ description: 'Version history and changelog for Remote In Tech'
   }
 
   .changelog-entry__date {
-    font-size: var(--size-step--1);
+    font-size: var(--size-step-min-1);
     color: var(--color-text-accent);
     font-weight: var(--font-bold);
   }
@@ -109,30 +109,27 @@ description: 'Version history and changelog for Remote In Tech'
     display: inline-block;
     padding: 0.1em 0.5em;
     border-radius: var(--border-radius-small, 0.25em);
-    font-size: var(--size-step--2);
+    font-size: var(--size-step-min-2);
     font-weight: var(--font-bold);
     text-transform: uppercase;
     letter-spacing: 0.05em;
     flex-shrink: 0;
+    color: var(--color-text);
   }
 
   .changelog-badge[data-type="added"] {
     background: color-mix(in oklch, var(--color-primary) 20%, transparent);
-    color: var(--color-primary);
   }
 
   .changelog-badge[data-type="changed"] {
     background: color-mix(in oklch, #f59e0b 20%, transparent);
-    color: #b45309;
   }
 
   .changelog-badge[data-type="fixed"] {
     background: color-mix(in oklch, #10b981 20%, transparent);
-    color: #047857;
   }
 
   .changelog-badge[data-type="removed"] {
     background: color-mix(in oklch, #ef4444 20%, transparent);
-    color: #dc2626;
   }
 {%- endcss -%}

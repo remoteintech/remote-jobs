@@ -2,7 +2,8 @@
 layout: base
 permalink: /index.html
 title: 'Remote In Tech'
-description: 'Discover remote-friendly companies in tech. Browse 850+ companies hiring remotely worldwide.'
+eleventyComputed:
+  description: "Discover remote-friendly companies in tech. Browse {{ collections.companies.length }} companies hiring remotely worldwide."
 ---
 
 {% from "partials/company-card.njk" import companyCard %}
@@ -12,11 +13,11 @@ description: 'Discover remote-friendly companies in tech. Browse 850+ companies 
   <header class="hero flow">
     <h1 class="gradient-text">Remote In Tech</h1>
     <p class="hero__tagline">
-      Discover <strong>{{ collections.companies.length }}+</strong> remote-friendly companies in tech.
+      Discover <strong>{{ collections.companies.length }}</strong> remote-friendly companies in tech.
     </p>
     <div class="hero__actions cluster">
       <a href="/companies/" class="button" data-button-variant="primary">Browse All Companies</a>
-      <a href="/contributing/" class="button" data-button-variant="outline">Add a Company</a>
+      <a href="/contributing/" class="button" data-button-variant="outline" data-track-contribute="add">Add a Company</a>
     </div>
   </header>
 
@@ -92,7 +93,7 @@ description: 'Discover remote-friendly companies in tech. Browse 850+ companies 
       ] %}
       {% for tech in techData %}
         {% if collections.companiesByTech[tech.key] and collections.companiesByTech[tech.key].length > 0 %}
-        <a href="/companies/?tech={{ tech.key }}" class="tech-tag">
+        <a href="/browse/{{ tech.key }}/" class="tech-tag">
           <span class="tech-tag__name">{{ tech.label }}</span>
           <span class="tech-tag__count">{{ collections.companiesByTech[tech.key].length }}</span>
         </a>
@@ -105,7 +106,7 @@ description: 'Discover remote-friendly companies in tech. Browse 850+ companies 
   <section class="home-cta region">
     <h2>Know a remote company?</h2>
     <p>Help others discover great places to work. Add a company to the list.</p>
-    <a href="/contributing/" class="button" data-button-variant="secondary">Contribute on GitHub</a>
+    <a href="/contributing/" class="button" data-button-variant="secondary" data-track-contribute="add">Contribute on GitHub</a>
   </section>
 </div>
 
@@ -149,7 +150,7 @@ description: 'Discover remote-friendly companies in tech. Browse 850+ companies 
 }
 
 .home-section__link {
-  font-size: var(--size-step--1);
+  font-size: var(--size-step-min-1);
   color: var(--color-secondary);
 }
 
@@ -181,7 +182,7 @@ description: 'Discover remote-friendly companies in tech. Browse 850+ companies 
 }
 
 .region-card__count {
-  font-size: var(--size-step--1);
+  font-size: var(--size-step-min-1);
   color: var(--color-text-accent);
   margin: 0;
 }
@@ -201,7 +202,7 @@ description: 'Discover remote-friendly companies in tech. Browse 850+ companies 
   border-radius: var(--border-radius-small);
   text-decoration: none;
   color: var(--color-text);
-  font-size: var(--size-step--1);
+  font-size: var(--size-step-min-1);
   transition: border-color var(--transition-duration) var(--transition-timing),
               background-color var(--transition-duration) var(--transition-timing);
 }
@@ -213,10 +214,10 @@ description: 'Discover remote-friendly companies in tech. Browse 850+ companies 
 
 .tech-tag__count {
   background: var(--color-primary);
-  color: var(--color-light);
+  color: var(--color-on-primary);
   padding: 0.15em 0.5em;
   border-radius: var(--border-radius-small);
-  font-size: var(--size-step--2);
+  font-size: var(--size-step-min-2);
   font-weight: var(--font-bold);
 }
 

@@ -6,8 +6,8 @@ pagination:
 permalink: /browse/{{ tag.slug }}/index.html
 layout: base
 eleventyComputed:
-  title: "{{ tag.label }} Companies | Remote In Tech"
-  description: "{{ tag.count }} remote companies {{ tag.description | lower }}. Browse all {{ tag.label }} companies."
+  title: "{{ tag.label | safe }} Companies | Remote In Tech"
+  description: "{{ tag.count }} remote {{ tag.description | lower }}. Browse all {{ tag.label | safe }} companies."
 ---
 
 {% from "partials/company-card.njk" import companyCard %}
@@ -52,7 +52,7 @@ eleventyComputed:
         {% endif %}
         {% if company.website %}
         <p class="company-card__website">
-          <a href="{{ company.website }}" target="_blank" rel="noopener noreferrer" class="external-link" data-track-outbound="{{ company.title }}">
+          <a href="{{ company.website }}" target="_blank" rel="noopener noreferrer" class="external-link" data-track-outbound="{{ company.title }}" data-track-link="website">
             {{ company.website | replace("https://", "") | replace("http://", "") | truncate(35) }}
           </a>
         </p>
@@ -69,7 +69,7 @@ eleventyComputed:
 }
 
 .tag-header__back {
-  font-size: var(--size-step--1);
+  font-size: var(--size-step-min-1);
   color: var(--color-text-accent);
   text-decoration: none;
 }
@@ -92,7 +92,7 @@ eleventyComputed:
 
 .tag-header__type {
   color: var(--color-text-accent);
-  font-size: var(--size-step--1);
+  font-size: var(--size-step-min-1);
   padding: 0.2em 0.6em;
   background: var(--color-bg-accent);
   border-radius: var(--border-radius-small);
@@ -127,7 +127,7 @@ eleventyComputed:
   border-radius: var(--border-radius-small);
   text-decoration: none;
   color: var(--color-text);
-  font-size: var(--size-step--1);
+  font-size: var(--size-step-min-1);
   transition: background-color var(--transition-duration) var(--transition-timing);
 }
 
@@ -144,7 +144,7 @@ eleventyComputed:
 }
 
 .tag-pill__count {
-  font-size: var(--size-step--2);
+  font-size: var(--size-step-min-2);
   color: var(--color-text-accent);
 }
 

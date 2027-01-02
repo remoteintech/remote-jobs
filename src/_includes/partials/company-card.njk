@@ -20,7 +20,7 @@
   {% set displayUrl = company.data.careers_url or company.data.website %}
   {% if showWebsite and displayUrl %}
   <p class="company-card__website">
-    <a href="{{ displayUrl }}" target="_blank" rel="noopener noreferrer" class="external-link" data-track-outbound="{{ company.data.title }}">
+    <a href="{{ displayUrl }}" target="_blank" rel="noopener noreferrer" class="external-link" data-track-outbound="{{ company.data.title }}" data-track-link="{% if company.data.careers_url %}jobs{% else %}website{% endif %}">
       {{ displayUrl | replace("https://", "") | replace("http://", "") | truncate(35) }}
     </a>
   </p>

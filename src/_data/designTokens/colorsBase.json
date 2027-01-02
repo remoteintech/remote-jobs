@@ -28,6 +28,18 @@
   ],
   "standalone": [
     {
+      "name": "Indigo Deep",
+      "value": "#4F46E5"
+    },
+    {
+      "name": "Teal Deep",
+      "value": "#0F766E"
+    },
+    {
+      "name": "Cyan Deep",
+      "value": "#0E7490"
+    },
+    {
       "name": "Dark",
       "value": "#090E1A"
     },

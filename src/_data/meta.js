@@ -97,6 +97,7 @@ export const analytics = {
   // Fathom Analytics - privacy-focused analytics
   // Only loads in production (ELEVENTY_ENV=production)
   fathom: {
-    siteId: 'KVRCNWLT'
+    siteId: 'KVRCNWLT',
+    domain: 'remoteintech.company'
   }
 };

@@ -55,6 +55,7 @@
 
   /* Pagefind UI overrides for nav search */
   .nav-search__dropdown .pagefind-ui {
+    --pagefind-ui-primary: var(--color-primary);
     --pagefind-ui-text: var(--color-text);
     --pagefind-ui-background: var(--color-bg);
     background-color: var(--color-bg) !important;
@@ -64,11 +65,13 @@
     background-color: var(--color-bg) !important;
     border-color: var(--color-bg-accent-2) !important;
     color: var(--color-text) !important;
-    font-size: var(--size-step--1) !important;
+    font-size: var(--size-step-min-1) !important;
   }
 
   .nav-search__dropdown .pagefind-ui__search-input::placeholder {
     color: var(--color-text-accent) !important;
+    opacity: 1 !important;
+    font-weight: var(--font-regular) !important;
   }
 
   .nav-search__dropdown .pagefind-ui__drawer,
@@ -105,7 +108,7 @@
     padding: var(--space-xs) var(--space-s);
     margin-block-start: var(--space-xs);
     text-align: center;
-    font-size: var(--size-step--1);
+    font-size: var(--size-step-min-1);
     color: var(--color-primary);
     text-decoration: none;
     border-top: 1px solid var(--color-bg-accent);
@@ -153,7 +156,7 @@
           input.focus();
           input.addEventListener('input', function() {
             if (this.value.trim()) {
-              viewAllLink.href = '/search/?q=' + encodeURIComponent(this.value);
+              viewAllLink.href = '/search/?query=' + encodeURIComponent(this.value);
               viewAllLink.hidden = false;
             } else {
               viewAllLink.hidden = true;

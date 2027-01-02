@@ -12,10 +12,11 @@
   --stroke: 1px solid var(--color-bg-accent);
 
   --gradient-rainbow: linear-gradient(90deg, #6366F1 10%, #14B8A6 30%, #22D3EE 50%, #818CF8 75%, #6366F1 90%);
+  --gradient-linear: linear-gradient(90deg, var(--color-primary), var(--color-secondary), var(--color-tertiary-text), var(--color-primary));
   --gradient-conic: conic-gradient(
     var(--color-primary) 0 28%,
     var(--color-secondary) 0 67%,
-    var(--color-tertiary) 0 100%
+    var(--color-tertiary-text) 0 100%
   );
   --gradient-stripes: linear-gradient(
     45deg,
@@ -37,9 +38,12 @@
   --color-text: var(--color-gray-800);
   --color-bg: var(--color-light);
 
-  --color-primary: var(--color-indigo);
-  --color-secondary: var(--color-teal);
+  --color-primary: var(--color-indigo-deep);
+  --color-on-primary: var(--color-light);
+  --color-secondary: var(--color-teal-deep);
+  --color-on-secondary: var(--color-light);
   --color-tertiary: var(--color-cyan);
+  --color-tertiary-text: var(--color-cyan-deep);
   --color-highlight: var(--color-periwinkle);
 
   --color-text-accent: var(--color-gray-600);
@@ -54,9 +58,12 @@
     --color-bg: var(--color-dark);
 
     --color-primary: var(--color-periwinkle);
+    --color-on-primary: var(--color-dark);
     --color-secondary: var(--color-teal-subdued);
+    --color-on-secondary: var(--color-dark);
     --color-tertiary: var(--color-cyan-subdued);
-    --color-highlight: var(--color-indigo-subdued);
+    --color-tertiary-text: var(--color-cyan-subdued);
+    --color-highlight: var(--color-periwinkle-subdued);
 
     --color-text-accent: var(--color-gray-300);
     --color-bg-accent: var(--color-gray-800);
@@ -68,9 +75,12 @@
   --color-bg: var(--color-dark);
 
   --color-primary: var(--color-periwinkle);
+  --color-on-primary: var(--color-dark);
   --color-secondary: var(--color-teal-subdued);
+  --color-on-secondary: var(--color-dark);
   --color-tertiary: var(--color-cyan-subdued);
-  --color-highlight: var(--color-indigo-subdued);
+  --color-tertiary-text: var(--color-cyan-subdued);
+  --color-highlight: var(--color-periwinkle-subdued);
 
   --color-text-accent: var(--color-gray-300);
   --color-bg-accent: var(--color-gray-800);
