@@ -1,10 +1,10 @@
 :root {
-  --color-code-orange: hsl(30, 70%, 60%);
+  --color-code-orange: color-mix(in oklab, hsl(30, 70%, 60%) 45%, var(--color-text));
   --color-code-blue: var(--color-secondary);
-  --color-code-indigo: hsl(260, 48%, 56%);
-  --color-code-violet: hsl(314, 70%, 60%);
-  --color-code-pink: hsl(350, 70%, 60%);
-  --color-code-gray: hsl(0, 0%, 58%);
+  --color-code-indigo: color-mix(in oklab, hsl(260, 48%, 56%) 45%, var(--color-text));
+  --color-code-violet: color-mix(in oklab, hsl(314, 70%, 60%) 45%, var(--color-text));
+  --color-code-pink: color-mix(in oklab, hsl(350, 70%, 60%) 45%, var(--color-text));
+  --color-code-gray: color-mix(in oklab, hsl(0, 0%, 58%) 45%, var(--color-text));
   --color-code-bg: color-mix(in oklab, var(--color-bg) 92%, black);
 }
 

@@ -16,7 +16,7 @@ custom-card > :empty {
 }
 
 custom-card ::selection {
-  color: var(--color-dark);
+  color: var(--color-on-secondary);
   background-color: var(--color-secondary);
 }
 
