@@ -68,6 +68,7 @@
 .button[data-button-variant='secondary'] {
   --button-bg: var(--color-secondary);
   --button-color: var(--color-on-secondary);
+  --button-hover-bg: color-mix(in oklab, var(--color-secondary) 90%, var(--color-text));
 }
 
 .button[data-button-variant='tertiary'] {

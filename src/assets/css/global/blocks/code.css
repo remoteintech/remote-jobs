@@ -1,6 +1,6 @@
 :root {
   --color-code-orange: color-mix(in oklab, hsl(30, 70%, 60%) 45%, var(--color-text));
-  --color-code-blue: var(--color-secondary);
+  --color-code-blue: color-mix(in oklab, var(--color-secondary) 45%, var(--color-text));
   --color-code-indigo: color-mix(in oklab, hsl(260, 48%, 56%) 45%, var(--color-text));
   --color-code-violet: color-mix(in oklab, hsl(314, 70%, 60%) 45%, var(--color-text));
   --color-code-pink: color-mix(in oklab, hsl(350, 70%, 60%) 45%, var(--color-text));

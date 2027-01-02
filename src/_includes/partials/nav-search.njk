@@ -55,6 +55,7 @@
 
   /* Pagefind UI overrides for nav search */
   .nav-search__dropdown .pagefind-ui {
+    --pagefind-ui-primary: var(--color-primary);
     --pagefind-ui-text: var(--color-text);
     --pagefind-ui-background: var(--color-bg);
     background-color: var(--color-bg) !important;
@@ -69,6 +70,8 @@
 
   .nav-search__dropdown .pagefind-ui__search-input::placeholder {
     color: var(--color-text-accent) !important;
+    opacity: 1 !important;
+    font-weight: var(--font-regular) !important;
   }
 
   .nav-search__dropdown .pagefind-ui__drawer,

@@ -23,7 +23,7 @@
 
 .site-footer .creator a:hover {
   color: transparent;
-  background-image: var(--gradient-rainbow);
+  background-image: var(--gradient-linear);
   background-size: 100%;
   background-repeat: repeat;
   background-clip: text;

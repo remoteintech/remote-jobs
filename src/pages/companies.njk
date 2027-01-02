@@ -158,6 +158,7 @@ description: 'Browse all remote-friendly companies in tech. Filter by region or 
 
 /* Pagefind UI overrides */
 .companies-search .pagefind-ui {
+  --pagefind-ui-primary: var(--color-primary);
   --pagefind-ui-text: var(--color-text);
   --pagefind-ui-background: var(--color-bg);
 }
@@ -170,6 +171,8 @@ description: 'Browse all remote-friendly companies in tech. Filter by region or 
 
 .companies-search .pagefind-ui__search-input::placeholder {
   color: var(--color-text-accent) !important;
+  opacity: 1 !important;
+  font-weight: var(--font-regular) !important;
 }
 
 .companies-search .pagefind-ui__search-input:focus {

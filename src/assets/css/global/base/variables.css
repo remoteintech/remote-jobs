@@ -12,6 +12,7 @@
   --stroke: 1px solid var(--color-bg-accent);
 
   --gradient-rainbow: linear-gradient(90deg, #6366F1 10%, #14B8A6 30%, #22D3EE 50%, #818CF8 75%, #6366F1 90%);
+  --gradient-linear: linear-gradient(90deg, var(--color-primary), var(--color-secondary), var(--color-tertiary-text), var(--color-primary));
   --gradient-conic: conic-gradient(
     var(--color-primary) 0 28%,
     var(--color-secondary) 0 67%,
