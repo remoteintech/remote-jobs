@@ -1,5 +1,24 @@
 [
   {
+    "version": "4.23.0",
+    "date": "2027-01-02",
+    "summary": "SafetyWing joins the directory, plus updates to Bitovi, Figma and Sourcegraph",
+    "changes": [
+      {
+        "type": "added",
+        "description": "Company: <a href=\"/companies/safetywing/\">SafetyWing</a>"
+      },
+      {
+        "type": "changed",
+        "description": "<a href=\"/companies/bitovi/\">Bitovi</a> now has details of how it works remotely, plus its current size, regions and careers page"
+      },
+      {
+        "type": "changed",
+        "description": "<a href=\"/companies/figma/\">Figma</a> and <a href=\"/companies/sourcegraph/\">Sourcegraph</a> now have full profiles, with their remote policy and how to apply. Sourcegraph is now listed as fully remote"
+      }
+    ]
+  },
+  {
     "version": "4.22.0",
     "date": "2027-01-01",
     "summary": "No more ads, a tidier footer and search boxes that are easier to read",
