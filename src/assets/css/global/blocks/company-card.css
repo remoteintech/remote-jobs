@@ -36,14 +36,14 @@
 }
 
 .company-card__region {
-  font-size: var(--size-step--1);
+  font-size: var(--size-step-min-1);
   color: var(--color-text-accent);
   margin-block-end: var(--space-2xs);
   line-height: var(--leading-standard);
 }
 
 .company-card__website {
-  font-size: var(--size-step--1);
+  font-size: var(--size-step-min-1);
   margin: 0;
   overflow: hidden;
   text-overflow: ellipsis;
