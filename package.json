@@ -17,7 +17,9 @@
     "build:11ty": "cross-env ELEVENTY_ENV=production eleventy",
     "pagefind": "npx pagefind --site dist --glob \"**/*.html\"",
     "start": "npm run dev:11ty",
-    "build": "npm run clean && npm run build:11ty && npm run pagefind"
+    "build": "npm run clean && npm run build:11ty && npm run pagefind",
+    "test": "node --test \"tests/*.test.js\"",
+    "test:dist": "node --test \"tests/dist/*.test.js\""
   },
   "keywords": [],
   "repository": {

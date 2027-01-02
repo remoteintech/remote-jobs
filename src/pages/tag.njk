@@ -6,8 +6,8 @@ pagination:
 permalink: /browse/{{ tag.slug }}/index.html
 layout: base
 eleventyComputed:
-  title: "{{ tag.label }} Companies | Remote In Tech"
-  description: "{{ tag.count }} remote companies {{ tag.description | lower }}. Browse all {{ tag.label }} companies."
+  title: "{{ tag.label | safe }} Companies | Remote In Tech"
+  description: "{{ tag.count }} remote {{ tag.description | lower }}. Browse all {{ tag.label | safe }} companies."
 ---
 
 {% from "partials/company-card.njk" import companyCard %}

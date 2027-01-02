@@ -2,7 +2,8 @@
 layout: base
 permalink: /index.html
 title: 'Remote In Tech'
-description: 'Discover remote-friendly companies in tech. Browse 850+ companies hiring remotely worldwide.'
+eleventyComputed:
+  description: "Discover remote-friendly companies in tech. Browse {{ collections.companies.length }} companies hiring remotely worldwide."
 ---
 
 {% from "partials/company-card.njk" import companyCard %}
@@ -12,7 +13,7 @@ description: 'Discover remote-friendly companies in tech. Browse 850+ companies 
   <header class="hero flow">
     <h1 class="gradient-text">Remote In Tech</h1>
     <p class="hero__tagline">
-      Discover <strong>{{ collections.companies.length }}+</strong> remote-friendly companies in tech.
+      Discover <strong>{{ collections.companies.length }}</strong> remote-friendly companies in tech.
     </p>
     <div class="hero__actions cluster">
       <a href="/companies/" class="button" data-button-variant="primary">Browse All Companies</a>
@@ -92,7 +93,7 @@ description: 'Discover remote-friendly companies in tech. Browse 850+ companies 
       ] %}
       {% for tech in techData %}
         {% if collections.companiesByTech[tech.key] and collections.companiesByTech[tech.key].length > 0 %}
-        <a href="/companies/?tech={{ tech.key }}" class="tech-tag">
+        <a href="/browse/{{ tech.key }}/" class="tech-tag">
           <span class="tech-tag__name">{{ tech.label }}</span>
           <span class="tech-tag__count">{{ collections.companiesByTech[tech.key].length }}</span>
         </a>

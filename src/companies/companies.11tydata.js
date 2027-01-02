@@ -22,7 +22,7 @@ export default {
         text = blurbMatch[1];
       } else {
         // Fallback: get first paragraph after frontmatter
-        const afterFrontmatter = content.replace(/^---[\s\S]*?---\s*/, '');
+        const afterFrontmatter = content.replace(/^---[\s\S]*?---\s*/, '').trimStart();
         const firstPara = afterFrontmatter.match(/^([^\n#]+)/);
         if (firstPara) {
           text = firstPara[1];
@@ -34,7 +34,11 @@ export default {
       // Clean up markdown
       text = text
         .replace(/^#{1,6}\s+/gm, '')               // Strip Markdown heading markers
+        .replace(/^\s*>\s?/gm, '')                // Strip blockquote markers
+        .replace(/<[^>]+>/g, '')                   // Strip HTML tags
         .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')  // [text](url) -> text
+        .replace(/\[([^\]]+)\]\[[^\]]*\]/g, '$1')  // [text][ref] -> text
+        .replace(/\\([\[\]])/g, '$1')              // \[ -> [
         .replace(/[*_`]/g, '')                     // Remove *, _, `
         .replace(/\n+/g, ' ')                      // Newlines to spaces
         .replace(/\s+/g, ' ')                      // Multiple spaces to single
