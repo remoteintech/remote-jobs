@@ -3,9 +3,9 @@ title: "Bitovi"
 slug: bitovi
 website: https://bitovi.com/
 careers_url: https://www.bitovi.com/about/jobs
-region: americas
-remote_policy: remote-friendly
-company_size: small
+region: americas-europe
+remote_policy: remote-first
+company_size: medium
 technologies:
   - javascript
 addedAt: 2016-02-06
@@ -18,11 +18,15 @@ Bitovi simplifies JavaScript development and UX design. We teach people how to c
 
 ## Company size
 
-30-40 employees
+80+ developers, TPOs, and designers
 
 ## Region
 
-A team of developers (and designers) located around the US, Canada, and Croatia.
+Team members are located across North America, South America, and the UK.
+
+## Remote status
+
+Bitovi is a full-time, remote team.
 
 ## Company technologies
 
