@@ -45,6 +45,7 @@ technologies:
   - javascript
   - python
   - cloud
+addedAt: 2026-01-31
 ---
 
 ## Company blurb
@@ -112,10 +113,13 @@ Instructions for applying, including links to careers page.
 - If provided, this is where the "Apply Now" button links
 - If omitted, falls back to the main `website` URL
 
-**addedAt / updatedAt** (managed by maintainers):
-- These date fields are added by project maintainers — do not include them in your PR
-- `addedAt` records when the company was first added to the project
-- `updatedAt` records when the profile content was last meaningfully changed
+**addedAt** (new companies only):
+- The date you open your PR, as `YYYY-MM-DD`
+- Used for the "Recently Added" list on the homepage
+- If you're updating an existing company, leave its `addedAt` as it is
+
+**updatedAt** (managed by maintainers):
+- Records when the profile content was last meaningfully changed — please don't add or change it
 
 ## Testing Locally
 

@@ -51,7 +51,7 @@ technologies:                         # Array of tech tags
   - javascript
   - python
   - devops
-addedAt: 2024-03-15                   # Date first contributed (managed by maintainers)
+addedAt: 2024-03-15                   # Date first contributed (set by the contributor on new profiles)
 updatedAt: 2025-06-20                 # Date of last real content change (managed by maintainers)
 ---
 ```

@@ -32,7 +32,8 @@
 - [ ] `company_size` - One of: `tiny`, `small`, `medium`, `large`, `enterprise`
 - [ ] `technologies` - Array of valid tech tags (optional)
 - [ ] `careers_url` - Direct link to the company's own careers page, not a page selling its services (optional)
-- **Note:** `addedAt` and `updatedAt` dates are managed by maintainers — do not include them
+- [ ] `addedAt` - Date you opened this PR, as `YYYY-MM-DD` (new companies only)
+- **Note:** leave `addedAt` as it is on existing companies. `updatedAt` is managed by maintainers — do not add or change it
 
 #### Content Requirements
 - [ ] "Company blurb" section describes what the company does

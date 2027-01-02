@@ -39,6 +39,7 @@ company_size: medium
 technologies:
   - javascript
   - python
+addedAt: 2026-01-31
 ---
 
 ## Company blurb
@@ -84,13 +85,15 @@ Link to careers page or application instructions.
 
 **technologies**: `javascript`, `typescript`, `react`, `nodejs`, `python`, `ruby`, `go`, `java`, `php`, `rust`, `dotnet`, `elixir`, `scala`, `swift`, `cloud`, `devops`, `docker`, `kubernetes`, `infrastructure`, `linux`, `mobile`, `data`, `ml`, `sql`, `postgres`, `nosql`, `search`, `graphql`, `api`
 
+**addedAt**: the date you open your pull request, as `YYYY-MM-DD`. Only set this for new companies
+
 ### Updating Existing Information
 
 If you notice outdated information about a company:
 
 1. Navigate to the company's profile page
 2. Click the "Edit this company profile on GitHub" button at the bottom
-3. Make your changes
+3. Make your changes. Leave the `addedAt` and `updatedAt` dates as they are
 4. Submit a pull request
 
 ### Guidelines
