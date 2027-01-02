@@ -15,7 +15,7 @@ Remote In Tech lists semi to fully remote-friendly companies in or around tech. 
 
 - You are an employee of the company, or can otherwise verify the information
 - The company directly hires employees — no bootcamps, staffing agencies or freelance platforms listing other companies' roles
-- The company offers genuine remote work opportunities — salaried or hourly roles that can be done remotely. Commission-only or independent contractor sales opportunities don't count
+- The company offers genuine remote work opportunities — permanent salaried or hourly roles that can be done remotely. Fixed-term, project-based, freelance and commission-only roles don't count
 - The company is in or around the tech industry
 - `careers_url` points at the company's own careers page, not a page selling its services to clients
 

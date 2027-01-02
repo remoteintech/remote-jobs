@@ -20,7 +20,7 @@
 ### For Company Additions/Updates
 - [ ] Company file is in `src/companies/` with correct filename (lowercase, hyphenated)
 - [ ] The company directly hires employees (no bootcamps/staffing agencies/freelance platforms)
-- [ ] The company offers genuine remote work opportunities (salaried or hourly, not commission-only)
+- [ ] The company offers genuine remote work opportunities (permanent salaried or hourly roles, not fixed-term, project-based, freelance or commission-only)
 - [ ] The company is in or around the tech industry
 
 #### Frontmatter Requirements

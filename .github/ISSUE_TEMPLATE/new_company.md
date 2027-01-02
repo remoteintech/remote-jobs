@@ -64,7 +64,7 @@ assignees: ''
 
 - [ ] I am an employee of this company or can verify this information
 - [ ] This company directly hires employees (not a bootcamp/freelance platform)
-- [ ] This company genuinely offers remote work opportunities
+- [ ] This company genuinely offers permanent remote roles (not fixed-term, project-based, freelance or commission-only)
 
 ## Additional Notes
 
